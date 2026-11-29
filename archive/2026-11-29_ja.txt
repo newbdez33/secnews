@@ -1,0 +1,53 @@
+【日次セキュリティ情報】2026/11/29（日）｜緊急 2件・重要 3件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/11/28 09:05 ～ 2026/11/29 09:05（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Tenda製ルーター AC10U に CVSS 10.0 の脆弱性3件（CVE-2026-138082 / CVE-2026-138090 / CVE-2026-138091）
+ファームウェア 15.03.06.48 の ATE サービスにOSコマンドインジェクション、Web UI の /goform/telnet に認証欠如があり、いずれもリモートから悪用可能です。該当機器を利用している場合は管理画面をインターネットに公開しないよう設定を確認し、ベンダーの修正ファームウェアを確認してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-138082
+
+2. TRENDnet製ルーター TEW-751DR の UPnP イベント処理に脆弱性（CVE-2026-138005、CVSS 10.0）
+ファームウェア 1.03B01 の gena.php がリモートから悪用可能です。古い機種のため、利用中の場合は UPnP の無効化または機器の更新を検討してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-138005
+
+■ 🟠 重要（High）
+
+3. 通販「フェリシモ」が不正アクセスを公表、メール配信先のアドレスなど最大166万件余りが漏えいのおそれ。同社を装ったフィッシングメールにご注意ください。
+https://news.web.nhk/newsweb/na/nd-20261128de82980
+
+4. 米 College Board がデータ侵害を確認。パスワードの不正変更が相次ぎ、アカウント登録・奨学金申請システムに侵入されました。
+https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/
+
+5. 登山届サービス「コンパス」でシステムの脆弱性を悪用した不正アクセスにより、緊急連絡先を含む利用者情報の漏えいを確認。
+https://rocket-boys.co.jp/security-measures-lab/compass-mt-compass-data-breach-202611/
+
+■ ⚪ 参考情報
+
+6. Windows版 Vim 9.2.1421 未満で、job_start() / system() がカレントディレクトリの実行ファイルを実行してしまう問題（深刻度：中）。最新版へ更新してください。
+https://seclists.org/oss-sec/2026/q4/914
+
+7. GMOペパボ「ロリポップ！」不正アクセスの続報まとめ。内部システムへの不正アクセスに認証情報が使われ、データ分析基盤経由で顧客情報が持ち出されたとされています。
+https://piyolog.hatenadiary.jp/entry/2026/11/28/110735
+
+8. ファンケルの肌測定サービス「スキンチェックスコープ」で、委託先データベースへの不正アクセスにより8万8,477人の個人情報が漏えい。
+https://rocket-boys.co.jp/security-measures-lab/fancl-skin-check-scope-data-breach-202611/
+
+9. 日本秘湯を守る会、メール配信委託先アララへの不正アクセスで18万2,361件のメールアドレス漏えいを確認。
+https://rocket-boys.co.jp/security-measures-lab/nihon-hitou-arara-email-leak-182361-202611/
+
+10. コンタクトレンズ通販「アットコンタクト」、外部サービス「KARTE」への不正アクセスで2万6,547件の個人情報漏えい（第2報、住所・電話番号を含む）。
+https://rocket-boys.co.jp/security-measures-lab/kazuma_at_contact_karte_data_breach_26547_20261126/
+
+11. 台湾の量販店「萬家福」のネット通販システムが攻撃を受け、会員・注文情報が流出したおそれ（金融情報の流出は確認されていないとのこと）。
+https://www.ithome.com.tw/news/180866
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
