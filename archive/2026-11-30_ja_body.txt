@@ -1,0 +1,56 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/11/29 09:05 ～ 2026/11/30 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Apache Unomi の GraphQL WebSocket で認証なしに接続が完了する脆弱性（CVE-2026-126628、CVSS 4.0 9.3）
+Apache Unomi 2.0.0～3.1.0未満および 4.0.0-rc1～4.0.0未満が対象で、認証なしで重要機能にアクセスされるおそれがあります。あわせてパーソナライズ内容のサニタイズ不備（CVE-2026-126634、8.8）も修正されており、利用している場合は 3.1.0 または 4.0.0 へ更新してください。
+https://seclists.org/oss-sec/2026/q4/916
+
+2. アクセス解析ツール Umami の Reports API に SQL インジェクション（CVE-2026-138445、CVSS 9.9）
+3.5.0 以前が対象で、共有トークンの保持者や一般ログインユーザーがフィルタ項目経由で SQL を注入できます。自社で Umami を運用している場合は速やかに更新し、共有リンクの発行状況を確認してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-138445
+
+3. D-Link／Tenda 製ルーターに CVSS 10.0 のコマンドインジェクション・認証回避が多数（CVE-2026-138287～138290 ほか）
+D-Link DSL-2640B、R95、DIR-X1860Z、R15、DIR-629、DIR-620S、Tenda W12、FH1201 が対象で、多くはリモートから悪用可能、サポート終了機種も含まれます。管理画面をインターネットに公開しないよう確認し、サポート終了機種は更改を検討してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-138290
+
+4. Cerio DT-300N のファームウェアに隠しアカウント（初期パスワード 1234）が存在（CVE-2017-20292、CVSS 9.8）
+認証なしでログインされるおそれがあります。該当する無線機器を利用している場合は停止またはネットワークから隔離してください。
+https://nvd.nist.gov/vuln/detail/CVE-2017-20292
+
+■ 🟠 重要（High）
+
+5. react-native-pure-jwt 3.1.1 未満の Android 版で JWT 署名検証を回避できる脆弱性（CVE-2026-138378）。トークン検証に利用しているモバイルアプリは更新してください。
+https://github.com/advisories/GHSA-4cf9-9v89-p9v5
+
+6. 日鉄ソリューションズの金融機関向け外為サービス「CrossMeetz」で PDF 表示機能の脆弱性が悪用され、山形銀行の法人顧客の外国送金依頼情報が漏洩。
+https://rocket-boys.co.jp/security-measures-lab/nssol-crossmeetz-yamagata-bank-data-breach-2026/
+
+7. Wireshark 4.6.10 がリリースされ、39 件の脆弱性を修正。信頼できないキャプチャファイルを解析する環境は更新してください。
+https://isc.sans.edu/diary/rss/33540
+
+8. Apache OpenOffice 4.1.17 で、細工したデータベースファイルによる任意ファイル作成（CVE-2026-90625）と CFF／OpenType デコード時の範囲外書き込み（CVE-2026-90638）を修正。
+https://seclists.org/oss-sec/2026/q4/918
+
+■ ⚪ 参考情報
+
+9. New Balance Japan のオンラインストアで、第三者経由で約 374 万件の顧客記録が流出。同社を装ったフィッシングに注意してください。
+https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/
+
+10. NHK文化センターの Web サイトに不正アクセスがあり、受講者など約 121 万人分の個人情報が漏えいしたおそれ。
+https://news.web.nhk/newsweb/na/nd-20261129de83350
+
+11. プレイド「KARTE」への不正アクセスの影響が拡大し、ライフネット生命（最大約 111 万件）や auフィナンシャルサービス（3 万 6,416 件）も漏洩を公表。
+https://rocket-boys.co.jp/security-measures-lab/lifenet_seimei_karte_data_breach_1110000_202611/
+
+12. タイミーで業務利用の Notion AI のチャット記録の一部が持ち出され、原因は Notion の AI 処理委託先 Fireworks AI への不正アクセス。SaaS の AI 機能に入力する情報の取り扱いに注意が必要です。
+https://rocket-boys.co.jp/security-measures-lab/timee_notion_ai_fireworks_data_breach_20261127/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
