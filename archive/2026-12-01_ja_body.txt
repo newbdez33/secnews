@@ -1,0 +1,58 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/11/30 09:10 ～ 2026/12/01 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. WordPress キャッシュプラグイン WP Rocket の脆弱性が実際の攻撃に悪用（CVE-2026-125812）
+3.24.2 未満で「CSS 背景画像の遅延読み込み」または「フォントのローカルホスト」を有効にしている場合、認証なしで外部の PHP コードを書き込み・実行されます。11/26 以降は自動化された攻撃に拡大しているため、3.24.2 以降へ更新し、ログと不審なファイルの有無を確認してください（更新だけでは設置済みのファイルは削除されません）。
+https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/
+
+2. CISA が Rejetto HFS と TYPO3 CMS の脆弱性を KEV（悪用確認済み脆弱性カタログ）に追加（CVE-2026-61500、CVE-2026-125160）
+Rejetto HTTP File Server の弱い乱数生成と TYPO3 CMS の情報漏えいで、いずれも悪用が確認されています。利用している場合は速やかに更新または停止してください。
+https://www.cve.org/CVERecord?id=CVE-2026-61500
+
+3. HPE AirWave に 23 件の脆弱性、認証不要の RCE・認証回避 3 件は CVSS 9.8（CVE-2026-133973 ほか）
+ネットワーク管理ソフトウェア HPE AirWave の脆弱性です。8.3.0.8 で修正されているため、利用している場合は更新してください。
+https://rocket-boys.co.jp/security-measures-lab/hpe-airwave-cve-2026-133973-hpesbnw05186/
+
+4. RabbitMQ 管理プラグインの OAuth2 ログインで、認証なしに管理者トークンを取得できる脆弱性（GHSA-cfvg-5q96-8mhm、CVSS 9.1）
+管理画面を OAuth2 ログインで構成している環境が対象で、管理ポートに到達できれば悪用できます。4.4.1／4.3.8 で修正済みのため更新してください。
+https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html
+
+5. FreeIPA／389 Directory Server に CVSS 9 以上の脆弱性が複数（CVE-2026-107934、CVE-2026-108122 ほか）
+ホストからドメイン管理者への権限昇格（9.1）、SMB/NTLM 認証で失敗回数が加算されない問題（CVE-2026-90958、9.1）、389 DS の VLV 処理の問題（CVE-2026-115422、9.8）などです。FreeIPA を利用している場合はディストリビューションの更新を確認してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-107934
+
+6. Python ライブラリ PyTables で HDF5 属性の自動デシリアライズによるリモートコード実行（CVE-2026-134019、CVSS 9.8）
+細工した HDF5 ファイルを開くだけでコードが実行されるおそれがあります。信頼できない HDF5 ファイルを扱う環境では tables パッケージを更新してください。
+https://github.com/advisories/GHSA-3r7g-mq96-7hhc
+
+■ 🟠 重要（High）
+
+7. ネットワーク監視ツール Cacti の SQL インジェクション「4HTTP2SHELL」（CVSS 8.8、CVE 未採番）が攻撃に悪用され、修正パッチが公開。guest アカウント有効時は認証なしでコマンド実行されるため、guest を無効化し 1.2.32 または修正版を適用してください。
+https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/
+
+8. ドメイン登録事業者 easyDNS の AWS アカウントが侵害され、顧客が預けていた AWS キーが窃取・悪用。該当する場合はキーを直ちにローテーションし、CloudTrail を確認してください。
+https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/
+
+9. Apache Struts で、リクエストパスの解釈の不一致によりサーブレットコンテナのアクセス制御を回避されるおそれ（CVE-2026-133642、important）。2.1.2～7.4.0 の複数系列が対象です。
+https://seclists.org/oss-sec/2026/q4/933
+
+■ ⚪ 参考情報
+
+10. IIJ の ISP 向け MailSaaS に不正アクセス、最大 309,342 件のメールアドレスとパスワードが漏えいのおそれ。同日、ENEOS のファイルサーバへの不正アクセス、「食べチョク」の情報漏えいも公表されています。
+https://news.web.nhk/newsweb/na/nd-20261130de83916
+
+11. iOS 27 で Google Authenticator の最新版が起動直後にクラッシュし、2 段階認証コードを表示できない不具合。重要なアカウントは予備の認証手段を確認してください。
+https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes/
+
+12. CISA が、攻撃者による AI エージェント型攻撃フレームワーク（HexStrike、Cyber Strike AI など）の悪用に関する注意喚起を公開。同時期に AI を用いた認証情報窃取キャンペーン「React2Keys」で 400 組織が被害を受けています。
+https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
