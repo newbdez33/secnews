@@ -1,0 +1,60 @@
+【日次セキュリティ情報】2026/12/02（水）｜緊急 6件・重要 3件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/01 09:10 ～ 2026/12/02 09:15（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Movable Type の OS コマンドインジェクション脆弱性が攻撃に悪用（CVE-2026-125615、CVSS 9.8）
+遠隔の第三者が任意の OS コマンドを実行できるおそれがあり、サポート終了版を含む MT 3.3 以降の全バージョンが対象です。9.3.2／9.0.12／8.8.8（Premium は 9.3.2／9.0.12／2.20）へ更新し、すぐに更新できない場合は mt-wizard.cgi を削除したうえで、公開されている侵害調査手順を確認してください。
+https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html
+
+2. Rejetto HFS の脆弱性（CVE-2026-61500、CVSS v4 9.3）が Check Point サーバーへの攻撃に利用
+CISA が KEV に追加した脆弱性で、管理者セッションを偽造してコードを実行されるおそれがあります。偵察段階から実際の侵入に移行しているため、HFS を利用している場合は速やかに更新または停止してください。
+https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html
+
+3. 旧バージョンの iOS の脆弱性が Web サイト経由のマルウェア攻撃に悪用、WhatsApp が iOS 更新を強制へ
+悪意あるサイトを閲覧するだけで操作なしに iPhone が侵害されるおそれがあります。業務で使用している iPhone は最新の iOS に更新してください。
+https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html
+
+4. EDK II（UEFI）のネットワークブート処理に 18 年前からの脆弱性、Secure Boot を回避可能（CVE-2026-97631）
+起動時にネットワーク経由で到達できる攻撃者が OS 起動前にコードを実行できるおそれがあります。Red Hat からも edk2 の Critical 更新（RHSA-2026:105069 ほか）が出ているため、PXE ブートを使うサーバーや仮想マシンはファームウェア／OVMF を更新してください。
+https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html
+
+5. OpenShift の openshift-apiserver で認可チェックが不十分、テンプレート経由で権限昇格（CVE-2026-140094、CVSS 9.9）
+既定のテンプレート作成権限を持つ認証済みユーザーが任意のグループ所属を指定できるおそれがあります。OpenShift を利用している場合は Red Hat の更新を確認してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-140094
+
+6. npm パッケージ cross-spawn に Windows 上でのコマンドインジェクション（CVE-2026-137199）
+引数を転送するバッチファイル（npm.cmd など）を起動する際に cmd.exe で再解釈され、コマンドを注入されるおそれがあります。多くのツールの間接依存のため、7.1.0 または 6.0.7 へ更新してください。
+https://github.com/advisories/GHSA-ghv9-86vm-4v8m
+
+■ 🟠 重要（High）
+
+7. Docker Sandboxes で、悪意ある AI エージェントキットの更新により開発者の API キーが窃取されるおそれ（CVE-2026-136998）。0.55.0 で修正されているため更新し、サードパーティ製キットを利用していた場合はキーのローテーションを検討してください。
+https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html
+
+8. Linux カーネルの「USB2Shell」、細工した USB デバイスを接続するだけでログインなしに root 権限を取得されるおそれ（CVE-2026-98232）。9 月に修正済みのため、カーネルが未更新の端末・サーバーは更新してください。
+https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html
+
+9. AWS が Amazon Q Developer の Language Servers の 5 件の問題（MCP サーバーの同意確認、コマンド実行、ワークスペース境界）と postgresql-logfdw のパストラバーサル（CVE-2026-139820）を公表。IDE プラグインを更新してください。
+https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/
+
+■ ⚪ 参考情報
+
+10. Microsoft Store で 2 段階認証ツールや AI 画像加工アプリを装ったバックドア入りアプリが 9～11 月に配布。業務端末では Store アプリのインストール制限を検討してください。
+https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/
+
+11. JERA が不正アクセスにより約 400 件の記録が窃取されたと公表（発電業務への影響なし）。同日、メディカルノートで会員情報約 57.7 万件の漏えいのおそれ、109シネマズでチケットのオンライン販売停止も公表されています。
+https://www.securityweek.com/hackers-exfiltrate-data-from-japanese-power-giant-jera/
+
+12. カナダ政府の軍需品輸出許可システムが AI を用いたとみられる攻撃で侵害。CISA も連邦・州機関への AI を使った攻撃が多数発生していると発表しています。
+https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
