@@ -1,0 +1,58 @@
+【日次セキュリティ情報】2026/12/03（木）｜緊急 4件・重要 4件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/02 09:15 ～ 2026/12/03 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. HPE Networking Central On-Premises（COP）に CVSS 10.0 の脆弱性 2 件、ハードコードされた認証情報を含む（CVE-2026-137285 ほか）
+計 21 件の脆弱性（うちクリティカル 12 件）が修正され、悪用されると機器の乗っ取りや機密情報へのアクセスにつながるおそれがあります。HPE Networking COP を利用している場合は修正版へ更新してください。
+https://www.security-next.com/193627
+
+2. Django に「Django4Shell」（CVE-2026-124827、CVSS 9.0）など 7 件の脆弱性、CVE-2026-132092 は CVSS 9.8
+GeoDjango のフォーム検証を経由してリモートでコードを実行されるおそれがあり、過去の修正が不完全だったものです。Django を利用しているシステムは 6.1.4／6.0.11／5.2.20 へ更新してください。
+https://seclists.org/oss-sec/2026/q4/974
+
+3. Google Chrome 158 で 229 件の脆弱性を修正、うちクリティカル 21 件
+解放済みメモリの使用（use-after-free）が 101 件を占めます。業務端末の Chrome（デスクトップ・モバイル）を最新版へ更新してください。
+https://www.security-next.com/193637
+
+4. Android 17 QPR2 でビデオデコーダーと IMS の脆弱性を修正、ユーザー操作なしでリモートコード実行のおそれ
+今回の四半期リリースでは 85 件の脆弱性が公表されています。セキュリティパッチレベル 2026-12-01 以降で保護されるため、業務用 Android 端末は各メーカーの更新を適用してください。
+https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html
+
+■ 🟠 重要（High）
+
+5. netkit telnetd に認証前の環境変数インジェクションの脆弱性、リモートコード実行のおそれ（CVE-2026-141380）。Debian の telnetd-ssl が対象のため、telnet を有効にしているサーバーは停止または更新してください。
+https://seclists.org/oss-sec/2026/q4/975
+
+6. Node.js 22／24／26 が 12 月 9 日に深刻度「HIGH」の脆弱性を修正予定。Go 1.27.5／1.26.12（12 月 8 日）、Samba（12 月 10 日）もセキュリティリリースを予告しており、更新作業の準備をお勧めします。
+https://seclists.org/oss-sec/2026/q4/973
+
+7. Exim の脆弱性で先行の修正が不十分だったため、追加のセキュリティアップデートが公開。Exim を利用しているメールサーバーは再度更新してください。
+https://www.security-next.com/193658
+
+8. AWS が Strands Box（macOS）のパス解決の問題（CVE-2026-141517）と、細工したワークフローの検査時に任意コードが実行される HealthOmics MCP Server の問題（CVE-2026-142134）を公表。該当ツールを利用している場合は更新してください。
+https://aws.amazon.com/security/security-bulletins/rss/2026-208-aws/
+
+■ ⚪ 参考情報
+
+9. GitHub Actions は 12 月 2 日から、対象となる公開リポジトリで pull_request_target ワークフローを既定でブロック。依存しているワークフローは明示的なイベントポリシーの設定が必要です。
+https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/
+
+10. CISA と FBI が AI を使った攻撃に関するガイダンスを公表。Microsoft も AI 型ペネトレーションツール CyberStrikeAI により ISP のサーバー 3 台が 13 分で侵害された事例を公表しています。また、SSH のパスワード総当たりで AI エージェント用のアカウント名（claude、openclaw など）が狙われ始めています。
+https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/
+
+11. Dynabook「保守パック Web」に不正アクセス、契約企業などの担当者情報・パスワード約 23 万件が漏えいした可能性。ビューカードの会員サイトでも 4,838 件の漏えいが公表されています。
+https://scan.netsecurity.ne.jp/article/2026/12/03/56957.html
+
+12. Foxconn が不正アクセスを確認（攻撃者は 55GB の窃取と 1,500 万ドルを要求）。Accenture もランサムウェアグループによる侵害を確認しています。
+https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
