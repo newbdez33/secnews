@@ -1,0 +1,64 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/03 09:10 ～ 2026/12/04 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Acronis Backup の cPanel & WHM／Plesk 向けプラグインに不適切な認可の脆弱性（CVE-2026-87887、SEC-12645）、CISA KEV に追加
+機密情報の漏えいにつながる脆弱性で、cPanel & WHM プラグインを狙った限定的な標的型攻撃で悪用されています。cPanel 1.9.3 は build 1.9.3.1031 へ更新し、修正版のない 1.9.4 は Acronis の案内どおりホットフィックス適用済みの 1.9.3（build 1031）へダウングレード、Plesk 拡張は 1.8.12-659 へ更新してください。更新後は保護計画に想定外の変更がないか、Backup Options に不明な事前／事後コマンドがないかを確認してください（CISA の対応期限は 2026-12-17）。
+https://security-advisory.acronis.com/advisories/SEC-12645
+
+2. Linux カーネルの Netfilter 接続追跡に、細工した IPv6 パケットでステートフルファイアウォールを回避される脆弱性（CVE-2026-139281、Red Hat 評価 9.1）
+約 21 年前から存在し、認証やユーザー操作なしで本来遮断されるサービスに到達されるおそれがあります。IPv6 を有効にしているサーバーはカーネル更新を適用してください。
+https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/
+
+3. JetBrains TeamCity にビルドエージェント登録時の認証回避の脆弱性（CVE-2026-136858、CVSS 9.1）
+オンプレミス版で認証なしにビルドエージェントを乗っ取られ、機密情報の漏えいや成果物の改ざんにつながるおそれがあります。2026.3／2026.2.3／2026.1.7 へ更新してください。
+https://github.com/advisories/GHSA-2jpf-2fm5-p992
+
+4. vBulletin の認証不要なリモートコード実行の脆弱性「vBulletin2Shell」（CVE-2026-137330）、実証コードが公開
+1 回のリクエストで PHP 関数や OS コマンドを実行される可能性があります。11 月 19 日の更新で修正済みのため、自社運用のフォーラムは直ちに更新してください。
+https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html
+
+5. Synology MailPlus Server のリモートサービスに不適切な認可の脆弱性（CVE-2026-13136、CVSS 10.0）
+同時に MailPlus の redis の弱い乱数（CVSS 9.6）や DSM Central Management System の SQL インジェクション（CVSS 9.9）も公表されています。MailPlus 4.0.1-21663／4.0.1-31663 以降および CMS の最新版へ更新してください。
+https://github.com/advisories/GHSA-46qc-jmvh-qp28
+
+6. Mercurial 7.2.6 で複数の重大な脆弱性を修正
+組み合わせることで、細工したリポジトリやバンドルを通じてクライアントで任意コード実行、サーバーでリモートコード実行が可能になります。Mercurial を利用している開発端末やホスティング環境は 7.2.6 へ更新してください。
+https://seclists.org/oss-sec/2026/q4/999
+
+■ 🟠 重要（High）
+
+7. デバイスコードフィッシングにより、305 の Microsoft Entra テナントに 400 台以上の不正な Windows デバイスが登録。Entra／Intune で端末を管理している場合は、最近追加されたデバイスを確認し、デバイスコードフローの制限を検討してください。
+https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/
+
+8. Microsoft 365 Copilot に対するゼロクリック攻撃 3 件「ReLeak」が公表され、プロンプトインジェクション対策を回避して社内メールの機密情報を抜き取られるおそれがあります。
+https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/
+
+9. GitHub 上の偽 MCP サーバーが Claude や Cursor の利用者を狙い、AI コーディングエージェントの起動時に Windows で情報窃取マルウェアとクリップボード乗っ取りを実行。見知らぬ MCP リポジトリは導入前にコードを確認してください。
+https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html
+
+10. 悪意のある PyPI パッケージ 8 件が、被害者環境にインストール済みの Python 依存関係を鍵にしてペイロードを展開する手法「DevGating」を使用。9 月 25 日から続いている攻撃です。
+https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html
+
+11. Apache Knox 0.14.0～2.1.0 に、Admin API のパストラバーサルによる任意ファイル書き込み（CVE-2026-134625）や LDAP インジェクション、KnoxToken エンドポイントの認可欠如など深刻度「critical」の脆弱性が複数。利用している場合は修正版へ更新してください。
+https://seclists.org/oss-sec/2026/q4/996
+
+■ ⚪ 参考情報
+
+12. 米 NSA が国家安全保障システムの耐量子暗号（PQC）への移行を急ぐよう勧告。AI 企業から現行暗号に影響する発見が非公開で報告されたとしています。Tailscale v1.106 も耐量子鍵交換に対応し、Cloudflare は 2027 年に完全耐量子化を予定しています。
+https://www.itmedia.co.jp/news/article/2612/03/2000003670/
+
+13. アステリアの契約管理システムに不正アクセスがあり、一部顧客の登録情報が読み取られた可能性。「ASTERIA Warp」の利用企業にはパスワード再設定とサーバー再起動が要請されています。
+https://rocket-boys.co.jp/security-measures-lab/asteria-warp-contract-management-unauthoed-access-adn-password/
+
+14. TSUTAYA DISCAS で委託先へのサイバー攻撃により会員情報最大 74 万 4,616 件が漏えいした可能性。東邦ガス「TOHOBIZNEX」（218 件）、北國銀行の来店予約システム（10,368 名）、ミズノ（最大約 5 万 5,000 件）などでも不正アクセスが公表されています。
+https://rocket-boys.co.jp/security-measures-lab/tsutaya-discas-culture-experience-data-breach-744616-20261203/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
