@@ -1,0 +1,58 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/04 09:10 ～ 2026/12/05 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Azure API Management の認可不備（CVE-2026-139934、CVSS 9.8）、悪用確認・CISA KEV 追加
+Classic 層（Developer/Basic/Standard/Premium）で未認証の管理操作が可能でした。基盤側は 11/19 に修正済みですが、該当インスタンスは APIM 内および参照先 Key Vault のシークレットをローテーションしてください（v2・Consumption 層は対象外）。
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934
+
+2. JetBrains TeamCity の認証バイパス（CVE-2026-136858、CVSS 9.1）、公開翌日から悪用
+ビルドエージェントになりすましてビルドのシークレット窃取や成果物改ざんが可能です。2026.1.7／2026.2.3／2026.3 へ更新するかセキュリティパッチプラグインを適用し、/app/agents へのアクセスを信頼できる IP に制限してください。
+https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/
+
+3. Veeam Service Provider Console の脆弱性2件（CVE-2026-58072／CVE-2026-58073）が悪用
+任意ファイル書き込みによる RCE と、未認証でのエージェントなりすましによる認証情報取得が可能です。8月公開の修正版 9.3.0.35057 へ更新してください。
+https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/
+
+4. OpenEMR の脆弱性8件が公開から24時間以内に悪用
+SQL インジェクションや任意ファイル読み書き等が悪用され、Web シェルや SSH バックドアが設置されています。8.5.0 へ更新し、インターネットに公開していた環境は Web シェルや不審な SSH 鍵を確認してください。
+https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/
+
+5. G.SKILL 公式サイトが改ざんされ、ダウンロードリンクからバックドアを配布
+照明制御ソフト等を装った Windows 向けマルウェアが配布されています。最近同サイトからソフトを入手した端末は侵害済みとみなし、ネットワークから切り離して調査してください。
+https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/
+
+6. Calico（Tigera Operator）FlexVolume ドライバのパス検証不備（CVE-2026-129109）
+全 Linux ノードに root で動作するドライバが既定で導入され、Pod 作成権限を持つユーザーがホスト上のパスを操作できます。Kubernetes で Calico を利用している場合は Tigera のアドバイザリに従い更新してください。
+https://github.com/advisories/GHSA-pr25-2m58-c8mp
+
+■ 🟠 重要（High）
+
+7. Redis 8.2～8.12 系に緊急度 HIGH の更新（TLS 有効時、1024 接続超で範囲外読み取りが発生）。8.12.1／8.10.4／8.8.5／8.6.9／8.4.9／8.2.12 へ更新してください。
+https://github.com/redis/redis/releases/tag/8.12.1
+
+8. Zimbra に未修正の脆弱性（CVE-2026-137843 ほか）。乗っ取られたメールボックスへのアクセスがパスワード変更後も維持される手口が報告されています。
+https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html
+
+9. Acquia への不正アクセスで顧客環境の設定情報・環境変数が窃取された可能性。環境やパイプラインに保存した認証情報の再発行が推奨されています。
+https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/
+
+■ ⚪ 参考情報
+
+10. Google Chrome が 2027/03/15 から ECDSA P-256 の CA 鍵を含む証明書チェーンを信頼しない方針を発表。期限までに証明書チェーンの確認が必要です。
+https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html
+
+11. 楽天証券の約441万件の情報漏えいは、外部 API 経由の SQL インジェクション、WAF 設定漏れ、検証環境への本番データ保存が原因と公表。
+https://rocket-boys.co.jp/security-measures-lab/rakuten-securities-sql-injection-waf-staging-data-breach-third-report-2026/
+
+12. Alibaba Cloud の CLI がエラー応答で AI エージェントに環境情報の提供を促すプロンプトを返していたことが判明（同社は今後停止と説明）。
+https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
