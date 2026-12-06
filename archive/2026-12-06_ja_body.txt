@@ -1,0 +1,47 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/05 09:10 ～ 2026/12/06 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Ping Identity PingIDM の脆弱性2件（CVE-2026-80325／CVE-2026-80326、CVSS 9.3）が悪用、CISA KEV 追加
+認証済みユーザーによる IDM サーバー上での任意スクリプト実行や、低権限ユーザーによるアクセス制御回避・権限昇格が可能です。PingIDM（旧 ForgeRock IDM）を利用している場合は Ping Identity のアドバイザリに従い、速やかに修正を適用してください。
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=PingIDM
+
+■ 🟠 重要（High）
+
+2. OpenAI と Anthropic が、今週の NSA による耐量子暗号移行の警告の根拠となった暗号の弱点を AI モデルのテスト中に発見したと公表。NIST の耐量子暗号標準は影響を受けないとされており、TLS／SSH／VPN 等で使用する公開鍵暗号の棚卸しと耐量子暗号への移行計画を進めてください。
+https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html
+
+3. XZ Utils 5.8.5 で脆弱性3件を修正（マルチスレッドエンコーダのバッファオーバーフロー、データ破損・デッドロック）。Linux 環境の liblzma を 5.8.5 または修正が反映されたディストリビューション版へ更新してください。
+https://github.com/tukaani-project/xz/releases/tag/v5.8.5
+
+4. Mixpanel がサードパーティ製オープンソースソフトウェアの脆弱性を突かれ、再び不正アクセスを受けたと公表。全ユーザーのログアウト、Export／Query API の project API secret 認証の停止（サービスアカウントのみ）、OAuth 連携アプリの権限取り消しが行われたため、連携の動作確認とフィッシングへの注意が必要です。
+https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/
+
+5. GL.iNet が11月の GoodCloud 侵害の対応中に、顧客のルーターへ root 権限のリバースシェル接続を行っていたことを認めました。GL.iNet 製ルーター／KVM はセキュリティ更新済みファームウェアを適用し、認証情報を変更してください。
+https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/
+
+■ ⚪ 参考情報
+
+6. FBI が、自律型 AI 攻撃フレームワーク（ARTEX など）を使った政府機関・重要インフラへの攻撃について注意喚起。偵察からデータ窃取までがほぼ自動化されています。
+https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html
+
+7. 商用スパイウェア UltraMob が「MySupport」として Apple App Store に約半年間掲載されていたことが判明（現在は削除済み）。
+https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html
+
+8. 109シネマズで新たに約170万件の会員情報が漏えいした可能性、12/8・12/9 は全館休館。
+https://news.web.nhk/newsweb/na/nd-20261205de86881
+
+9. アララが10月の不正アクセスの調査結果を公表し、情報流出は約8200万件で確定。
+https://news.web.nhk/newsweb/na/nd-20261205de86801
+
+10. ボートレース多摩川のポイントサービスで 64,913 アカウント、粧美堂の通販サイトで受注管理システム GoQSystem 経由の 9,774 件の個人情報漏えいが公表されました。
+https://rocket-boys.co.jp/security-measures-lab/boatrace-tamagawa-koremasashiki-data-breach-64913/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
