@@ -1,0 +1,59 @@
+【日次セキュリティ情報】2026/12/07（月）｜緊急 5件・重要 2件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/06 09:15 ～ 2026/12/07 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. pnpm のパストラバーサル脆弱性（CVE-2026-145650、CVSS 10.0）
+pnpm 12.0.0～12.9.x で enable-global-virtual-store を有効にしている場合、悪意ある依存パッケージが細工したバージョン文字列により store 外へファイルを書き込めます。pnpm 12 を利用している開発環境・CI は 12.10.0 以降へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-145650
+
+2. LiteLLM プロキシの認証不要な任意ファイル読み取り（CVE-2026-145672、CVSS 10.0）
+Enterprise ライセンスのプロキシで、リクエスト内のコールバック用パラメータ（gcs_path_service_account 等）によりローカルファイルを読み取られるおそれがあります。1.103.10／1.104.8／1.105.6／1.106.5 以降へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-145672
+
+3. NebulaGraph の認証欠如（CVE-2026-145810、CVSS 9.8）
+NebulaGraph 3.8.0 以前の metad（Thrift MetaService）に認証がなく、ポートに到達できる攻撃者がパスワードハッシュの取得、アカウント作成、GOD ロール付与を行えます。metad ポートを信頼できないネットワークへ公開しないでください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-145810
+
+4. Memphis のハードコードされた既定 root パスワード（CVE-2026-145825、CVSS 9.8）
+Memphis 1.4.4 以前で ROOT_PASSWORD が未設定の場合、既知のパスワードで管理 API に root としてログインできます。利用中の環境では強固な ROOT_PASSWORD を設定してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-145825
+
+5. Obot（MCP プラットフォーム）の認可回避（CVE-2026-145654、CVSS 9.6）
+認証済みユーザーが自身の名前を anonymous に変更するだけで MCP サーバーのアクセスチェックを回避し、ツールを呼び出せます。0.28.2 以降へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-145654
+
+■ 🟠 重要（High）
+
+6. SaaS 統合管理サービス「Josys（ジョーシス）」に不正アクセスがあり、利用企業が外部アプリ連携用に登録したアクセスキーが窃取された可能性があります（OAuth 連携は影響なし）。利用している場合は連携先サービスのアクセスキーを無効化・再発行し、各サービスのアクセスログを確認してください。
+https://www.itmedia.co.jp/news/article/2612/07/2000003751/
+
+7. TeamViewer クライアントの脆弱性5件（TV-2026-1015、最大 CVSS 8.8）が修正され、リモートセッション経由の任意コード実行や Windows での SYSTEM 権限昇格のおそれがあります。15.84（旧バージョン向けは個別の修正版）へ更新してください。
+https://rocket-boys.co.jp/security-measures-lab/teamviewer-15-84-five-high-vulnerabilities-cve-2026-125689/
+
+■ ⚪ 参考情報
+
+8. 米保険大手 Principal Financial Group がサイバー攻撃を受け、全システムを数日間停止しました（顧客データへの影響は現時点で確認されていないとのこと）。
+https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/
+
+9. Liberty Mutual が委託先経由のデータ侵害を調査中で、恐喝グループ Redwire が顧客へ直接メールを送り付けています。
+https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/
+
+10. PHP Composer の patches プラグインで、/tmp の予測可能なディレクトリ使用によりパッチを差し替えられるおそれ（CVE-2026-145738）。
+https://seclists.org/oss-sec/2026/q4/1021
+
+11. 産業技術総合研究所（産総研）が不正アクセスを受け、最大1万6,372人の個人情報が漏えいしたおそれ。
+https://rocket-boys.co.jp/security-measures-lab/aist-unauthorized-access-data-breach-16372-research-security-2026/
+
+12. シグマ（SIGMA）で委託先サービス「i-entry」への攻撃により、顧客情報7万9,798件が漏えいしたおそれ。
+https://rocket-boys.co.jp/security-measures-lab/sigma-scala-i-entry-data-breach-79798-20261206/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
