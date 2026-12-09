@@ -1,0 +1,61 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/08 09:10 ～ 2026/12/09 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Microsoft 12月の月例更新（1,300件超）と Exchange ゼロデイ（CVE-2026-145693）の未修正
+過去最大規模の月例更新で、Windows ナレーターのロック画面回避（CVE-2026-135312）と Entra Connect の権限昇格「SyncJacking」（CVE-2026-20961）は事前に公開済みでした。実際に悪用されている Exchange OWA のゼロデイは今回も修正されていないため、修正プログラム公開まで Microsoft の緩和策を維持し、その他の更新は速やかに適用してください。
+https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/
+
+2. .NET Framework のリモートコード実行の脆弱性「NemesIIS」（CVE-2026-142748、CVSS 9.8）
+ASP.NET が有効な IIS（Windows Server 2012～2025）に対し、認証不要の HTTP リクエスト1回でコードを実行される可能性があり、既定構成でも影響を受けます。Exchange Server でも悪用可能と報告されているため、インターネットに公開している IIS から優先して更新してください。
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
+
+3. OpenSSH for Windows（CVE-2026-125570）および Windows Kerberos（CVE-2026-132566）のリモートコード実行（CVSS 9.8）
+同月例で Exchange Server の RCE（CVE-2026-118158、9.8）、リモートデスクトップクライアント（CVE-2026-109470、9.6）、Intune（CVE-2026-145700、9.8）も修正されています。Windows 標準の sshd を有効にしている端末やドメインコントローラーから優先して適用してください。
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570
+
+4. Ivanti IT Service Management の安全でないデシリアライゼーション（CVE-2026-126124、CVSS 10.0）
+あわせて Ivanti Virtual Traffic Manager の認証欠如（CVE-2026-141275、9.8）も修正されました。ITSM は 2026.3.1.3 以降、vTM は 22.9R7 以降へ更新してください。
+https://www.ivanti.com/blog/december-2026-security-update
+
+5. SAP 12月のセキュリティパッチ（Commerce Cloud CVE-2026-120171 CVSS 10.0、HANA CVE-2026-120172 CVSS 9.1）
+HANA は SQL ポートにアクセスできる認証不要の攻撃者に悪用されるおそれがあります。38件のセキュリティノートを確認し、該当システムへ適用してください。
+https://www.securityweek.com/sap-patches-critical-flaws-on-december-2026-patch-day/
+
+6. Adobe ColdFusion の XXE（CVE-2026-130526、CVSS 10.0）ほか複数の Critical 脆弱性
+Adobe Experience Manager のコードインジェクション（CVSS 9.9）なども公開されています。ColdFusion は攻撃に狙われやすいため、速やかに更新してください。
+https://github.com/advisories/GHSA-m9cp-w6h4-8xvv
+
+■ 🟠 重要（High）
+
+7. Kubernetes kube-apiserver のデータ競合によるリモートコード実行（CVE-2026-124275、CVSS 8.0）。CRD の作成・更新権限を持つ認証済みユーザーが悪用でき、GC のサービスアカウントトークン漏えい（CVE-2026-126533）も同時に公開されたため、修正版への更新と CRD 権限の見直しをご検討ください。
+https://seclists.org/oss-sec/2026/q4/1044
+
+8. glibc 2.2～2.44 で OUTPUT_CHARSET 環境変数を悪用した setuid プログラム経由の権限昇格（GLIBC-SA-2026-0033）。同日 dbus 1.16.6 でも root への権限昇格が修正されており、各 Linux ディストリビューションの更新をご確認ください。
+https://seclists.org/oss-sec/2026/q4/1033
+
+9. WatchGuard Fireware OS の IKEv2／IKE デーモンにおける複数のヒープオーバーフロー等。Firebox の VPN 機能がリモートから攻撃されるおそれがあるため、更新をご検討ください。
+https://github.com/advisories/GHSA-6grx-5rvq-78qr
+
+10. Redis 8.x 系（8.2.13／8.4.10／8.6.10／8.8.6／8.10.5／8.12.2）のセキュリティ更新。ACL、Lua デバッガ、Sentinel 設定ファイルへのインジェクションなどの問題が修正されています。
+https://github.com/redis/redis/releases/tag/8.12.2
+
+■ ⚪ 参考情報
+
+11. クラウド事業者 Latitude.sh でセキュリティインシデントが発生し、顧客 VM へのアクセスを停止。全顧客に root パスワード変更、SSH 鍵の確認、保存シークレットのローテーションを要請しています。
+https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html
+
+12. Fortra が「AI を用いた」とするサイバー攻撃を受け、Cobalt Strike の全ライセンスキーを失効させました。
+https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/
+
+13. 「3COINS」などの公式通販「PAL CLOSET」に不正アクセスがあり、退会者を含む会員情報約960万件が流出しました。
+https://www.itmedia.co.jp/news/article/2612/08/2000003823/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
