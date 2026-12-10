@@ -1,0 +1,62 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/09 09:08 ～ 2026/12/10 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. ASP.NET「NemesIIS」（CVE-2026-142748、CVSS 9.8）公表から数時間で悪用の試み
+CISA が KEV に追加し（対応期限 12/12）、完全な RCE エクスプロイトも公開済みと報告されています。インターネットに公開している IIS には、12月の .NET Framework 更新を直ちに適用してください。
+https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html
+
+2. FortiManager / FortiAnalyzer 管理インターフェースの認証回避（CVE-2026-147577、CVSS 9.6）実際に悪用
+8.0.1～8.0.2 および 7.6.8 が影響を受けるため、8.0.3 / 7.6.9 以降へ更新し、/tmp/a_auth_keys.bak の有無と公表された IoC の IP を確認してください。同時に clusterd のパストラバーサル（CVSS 9.8）も修正されています。
+https://fortiguard.fortinet.com/psirt/FG-IR-26-290
+
+3. F5 BIG-IP APM のコードインジェクション（CVE-2026-145717、CVSS 9.8）KEV 追加
+APM と VDI プロファイルを構成している環境で、認証不要の遠隔攻撃に悪用されるおそれがあります。CISA の対応期限は 12/12 のため、F5 の修正版を速やかに適用してください。
+https://my.f5.com/manage/s/article/K000163963
+
+4. Cisco Secure Email Gateway のコードインジェクション（CVE-2026-131530）KEV 追加
+細工したメールを送るだけで、認証なしに root 権限でコマンドを実行されるおそれがあります。AsyncOS を利用している場合は、直ちに修正版へ更新してください（CISA 期限 12/12）。
+https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW
+
+5. Google Chrome 159（273件修正、うち CVE-2026-147933 は CVSS 9.6）
+Android 版でサンドボックス外の任意コード実行につながる脆弱性が含まれます。Chrome を最新版に更新してください。Firefox 162 でも 114件が修正されています。
+https://www.security-next.com/193953
+
+6. Red Hat OpenShift / Kubernetes の脆弱性4件（うち3件 CVSS 9.9）
+名前空間の権限から高権限トークンの取得や cluster-admin 相当への権限昇格につながるおそれがあります。Kubernetes は v1.37.4 / v1.36.8 / v1.35.12 へ、OpenShift は Red Hat の各 RHSA に従って更新してください。
+https://rocket-boys.co.jp/security-measures-lab/redhat-openshift-kubernetes-cve-2026-141373-126533/
+
+7. Ivanti IT Service Management（CVSS 10.0）公表翌日に攻撃の試みを観測
+ハニーポットで悪用の試みが確認されました。未更新の ITSM は 2026.3.1.3 以降へ直ちに更新してください。
+https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/
+
+■ 🟠 重要（High）
+
+8. Linux カーネル BPF reuseport の競合状態（CVE-2026-52910）が KEV に追加されました。各ディストリビューションのカーネル更新を適用してください（WhatsApp の CVE-2026-23871 も同日追加）。
+https://www.cve.org/CVERecord?id=CVE-2026-52910
+
+9. Windows HTTP.sys の「IIS2Bleed」（CVE-2026-145705、CVSS 7.5）は、メモリ漏えいから ASP.NET の鍵を窃取し認証なしの RCE に至る手法が実証されました。12月の更新で修正済みです。
+https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html
+
+10. gVisor の脆弱性4件を連鎖させ、悪意あるコンテナイメージからホストの root を取得できることが示されました。gVisor を最新版に更新してください。
+https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html
+
+■ ⚪ 参考情報
+
+11. HashiCorp が HCP Terraform への不正アクセスを認め、サービスを一時停止しました。利用中の場合は保存している認証情報のローテーションを検討してください。
+https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/
+
+12. Web制作サービス「Studio」で、ハッシュ化パスワードや API キーを含む登録者情報 94万7,355件が漏えいしたおそれがあります。
+https://rocket-boys.co.jp/security-measures-lab/studio-cyberattack-947355-accounts-investigation/
+
+13. 日本サッカー協会の公式アプリへの不正アクセスで約250万件の個人情報漏えいのおそれ。同日、WOWOW（531万件）、東京電力エナジーパートナー（最大91万人）なども公表しています。
+https://news.web.nhk/newsweb/na/nd-20261209de89296
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
