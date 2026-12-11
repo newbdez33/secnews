@@ -1,0 +1,61 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/10 09:10 ～ 2026/12/11 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. IIS の新たなゼロデイ（CVE-2026-105519、CVSS 8.1、Microsoft 評価 Critical）が悪用、定例外更新を公開
+パスの等価性の処理不備により、構成によってはアクセス制限の回避や RCE につながります。NemesIIS とは別の脆弱性で、12月の .NET Framework 更新では修正されないため、Windows の定例外更新（KB5143579～KB5143588 など）を適用してください（CISA 期限 12/13）。
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519
+
+2. ASP.NET「NemesIIS」（CVE-2026-142748、CVSS 9.8）が大規模に悪用
+2,000以上の組織の2,200台超のサーバーが影響を受け、Web Shell や ASP.NET の machine key 窃取も確認されています。未適用の IIS は直ちに更新し、適用済みでも侵害の有無を調査して machine key をローテーションしてください。
+https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/
+
+3. JetBrains TeamCity の認可回避（CVE-2026-136858）が KEV に追加
+実際の攻撃で悪用されており、CISA の対応期限は 12/13 です。自社運用の TeamCity は直ちに修正版へ更新してください。
+https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog
+
+4. Apache HTTP Server の HTTP/2 モジュールに Critical の脆弱性（2.4.72 で修正）
+HTTP/2 を有効にし、クライアントアドレスの逆引き DNS を行っているサーバーで、メモリ破壊から RCE に至るおそれがあります。2.4.72 へ更新してください。
+https://www.security-next.com/194023
+
+5. WatchGuard Firebox / System Manager の脆弱性46件（最大 CVSS 9.9、CVE-2026-142511）
+認証回避や VPN 経由の RCE が含まれます。Fireware OS と WSM を修正版へ更新し、旧型機器は提供される修正版を個別に確認してください。
+https://rocket-boys.co.jp/security-measures-lab/watchguard-fireware-wsm-46-vulnerabilities-cve-2026-142511/
+
+6. SolarWinds Web Help Desk の脆弱性（CVE-2026-28333 CVSS 9.9、CVE-2026-127238 CVSS 9.8）
+認証済みユーザーによる RCE や管理者への権限昇格のおそれがあります。Web Help Desk を利用している場合は速やかに更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-28333
+
+■ 🟠 重要（High）
+
+7. Palo Alto PAN-OS の SAML 署名検証の不備（CVE-2026-0342、CVSS 8.3）が悪用され KEV に追加されました。SAML 認証を使用するファイアウォールはアドバイザリに従い更新してください（CISA 期限 12/24）。
+https://security.paloaltonetworks.com/CVE-2026-0342
+
+8. Node.js のセキュリティ更新で17件が修正されました（HTTP/2 の遠隔クラッシュ、TLS 再ネゴシエーション後のクライアント証明書検証不備など）。22.24.0 / 24.24.0 / 26.15.0 へ更新してください。
+https://nodejs.org/en/blog/vulnerability/december-2026-security-releases
+
+9. Python の JSON ライブラリ orjson にヒープオーバーフローがあり、細工したデータを orjson.dumps() に渡されるとコード実行のおそれがあります。修正版は未公開のため、信頼できないデータ構造の扱いに注意してください。
+https://kb.cert.org/vuls/id/691395
+
+10. Linux カーネルの TCP/IP 処理に、一般ユーザーが user namespace なしで root を取得できる脆弱性2件が報告されました。各ディストリビューションのカーネル更新を適用してください。
+https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html
+
+11. GitLab が30件の脆弱性を修正しました（最大 CVSS 8.5、CVE-2026-109113、CI/CD の保護シークレットや Runner への不正アクセスのおそれ）。19.6.3 / 19.5.10 / 19.4.12 へ更新してください。
+https://rocket-boys.co.jp/security-measures-lab/gitlab-december-2026-patch-30-cves-19-6-3-19-5-10-19-4-12/
+
+■ ⚪ 参考情報
+
+12. ランサムウェア攻撃者の公開サーバーから、27か国で238台の FortiGate が侵害されていたことが判明しました。Fortinet 製品の更新状況と不審なアカウントを確認してください。
+https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/
+
+13. 全国銀行協会の全国銀行個人信用情報センターへの不正アクセスで約12万4,000人の個人情報が漏えいしたおそれがあります。同日、学研（Gakken ID、のべ約260万件）や NHN テコラス（MMDS）なども公表しています。
+https://rocket-boys.co.jp/security-measures-lab/zenginkyo-ksc-cyberattack-data-breach-124000-20261210/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
