@@ -1,0 +1,64 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/11 09:10 ～ 2026/12/12 09:08（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Vite の脆弱性（CVE-2026-140097、CVSS 9.1）が悪用、CISA が KEV に追加
+外部に公開された Vite の開発サーバーに細工したリクエストを送ることで、任意のファイル読み取りや RCE が可能です。Havoc C2 の配布に悪用されています。Vite を修正版へ更新し、開発サーバーを外部に公開しないでください。
+https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html
+
+2. Citrix NetScaler ADC / Gateway に深刻な脆弱性6件（最大 CVSS 9.4）
+SVM 管理 IP での認証回避（CVE-2026-141110）や、Gateway / AAA、LB / CS 仮想サーバーでのメモリオーバーフローによる RCE（CVE-2026-141111～141113）が含まれます。14.1-73.64 などの修正版へ更新してください。
+https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html
+
+3. Microsoft QUIC のリモートコード実行の脆弱性（CVE-2026-135352、CVSS 9.8）
+Windows 版 .NET ランタイムが影響を受けます。HTTP/3 や QUIC を使用する .NET アプリケーションは、ランタイムを速やかに更新してください。
+https://github.com/advisories/GHSA-xgmw-vgg5-rr4v
+
+4. Node.js 用 MSSQL ドライバ tedious に SQL インジェクション（CVE-2026-150443、CVSS 9.8）
+BulkLoad.addColumn() の列名がエスケープされず、列名にユーザー入力を使う場合に T-SQL を注入される可能性があります。20.4.2 へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-150443
+
+5. PostgreSQL Anonymizer に脆弱性2件（CVE-2026-136494 / 136498、CVSS 9.9）
+任意のログインロールが SECURITY DEFINER 関数を通じて、インストールしたロールの権限で任意のコードを実行できるおそれがあります。この拡張を導入しているデータベースは修正版へ更新してください。
+https://github.com/advisories/GHSA-fvrq-f9c6-vgmv
+
+6. Quarkus の HTTP セキュリティ機能に脆弱性2件（CVE-2026-121844 / 121840、CVSS 9.1）
+アクセス制御を回避されるおそれがあります。Quarkus を利用するアプリケーションは修正版を確認のうえ更新してください。
+https://github.com/advisories/GHSA-35q5-8wj7-cjg7
+
+7. Incus に CVSS 9.1～9.9 の脆弱性多数（7.7.0 で修正）
+制限付きプロジェクトのユーザーによる権限昇格、認可回避、ホストへのアクセスが可能になるおそれがあります。7.7.0（6.0 系は 6.0.8）へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-150314
+
+■ 🟠 重要（High）
+
+8. SharePoint の脆弱性（CVE-2026-56164）が修正の2か月前からゼロデイ悪用、NetScaler には更新後も残るブートキット
+Google（GTIG / Mandiant）によると、攻撃者は SharePoint と NetScaler を足がかりに内部ネットワークへ侵入しており、外部公開の SharePoint・NetScaler は侵害の痕跡の調査を推奨します。
+https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html
+
+9. PyPI パッケージ zotero-mcp-server 0.18.1 に悪意あるコードが混入
+開発者の GitHub リポジトリとリリース用ワークフローが侵害されたもので、該当バージョンを導入した端末は調査と認証情報の変更が必要です。
+https://socket.dev/blog/zotero-mcp-compromise?utm_medium=feed
+
+10. Tailscale v1.106.5 で Tailnet Lock の署名チェックを経ずにコネクタとして通信を中継できる問題を修正
+Tailnet Lock を有効にしている環境は更新を推奨します。コンテナイメージは Alpine 3.24 ベースになり、8件の CVE に対応しています。
+https://tailscale.com/changelog
+
+■ ⚪ 参考情報
+
+11. GitHub、5月のインシデントで約4,300の内部リポジトリが窃取され、一部の企業顧客情報が流出したと発表
+顧客がホストするリポジトリへの影響はなく、対象組織にはセキュリティ担当連絡先へ通知済みです。
+https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/
+
+12. 国内でサイバー攻撃・情報漏えいの公表が相次ぐ
+サントリーが出荷管理システムへのサイバー攻撃で12/11に出荷停止（12/12 再開予定）、はてなブログで脆弱性悪用によるアカウント乗っ取り128件、楽天証券が KARTE 経由で最大156.8万件漏えいなどが公表されています。
+https://news.web.nhk/newsweb/na/nd-20261211de89948
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
