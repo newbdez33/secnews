@@ -1,0 +1,68 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/12 09:07 ～ 2026/12/13 09:13（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. NemesIIS（CVE-2026-142748）の攻撃者が AI 攻撃フレームワーク ARTEX で ASP.NET のマシンキーを探索
+クラシック ASP.NET（Exchange、SharePoint を含む）への大規模悪用後、マシンキーやデータベース認証情報の自動探索が観測されています。.NET Framework の更新と IIS の追加修正を適用して再起動し、侵害が疑われるサーバーではマシンキーを必ず交換してください。
+https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/
+
+2. Ledger の署名処理の不備で秘密鍵が導出されるおそれ、悪用による資金流出も
+旧版（2.6.0 未満）の Bitcoin アプリで送金した Taproot（bc1p）アカウントと、Kaspa、Qtum など7つのアプリが影響を受けます。アプリを更新したうえで資金を新しいアドレスへ移してください。
+https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html
+
+3. external-secrets-operator に権限昇格の脆弱性（CVE-2026-130877、CVSS 9.9）
+secret リソースを管理できる認証済みユーザーが権限昇格できるおそれがあります。Kubernetes で ESO を利用している場合は修正版へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-130877
+
+4. socket-proxy に認可回避の脆弱性（CVE-2026-150514、CVSS 9.6）
+許可されたクライアントが -allowbindmountfrom の制限を回避してホストのディレクトリをマウントできるおそれがあります。1.13.0 へ更新してください。
+https://github.com/advisories/GHSA-7qjq-9c3g-cc8m
+
+5. Letta の既定 compose 設定で PostgreSQL スーパーユーザーが公開（CVE-2026-150649、CVSS 9.8）
+0.16.8 以前の compose.yaml では既定のパスワードでデータベースが 5432 番ポートに公開されます。自前で運用している場合はポートの公開状況を確認し、パスワードを変更してください。
+https://github.com/advisories/GHSA-fq5f-jfwg-3452
+
+6. WAVLINK WL-WN570HA1 / HA2 のログイン機能に脆弱性（CVE-2026-150421、CVSS 10.0）
+遠隔から悪用されるおそれがあります。修正情報が出るまで管理画面をインターネットに公開しないでください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-150421
+
+■ 🟠 重要（High）
+
+7. セコムトラストシステムズの証明書シリアル番号生成に不備、有効な約14.3万件を12/19までに失効
+JPRS、セコムパスポート、NII UPKI など15の発行元 CA の DV / OV TLS 証明書と S/MIME 証明書が対象です。該当する証明書は速やかに再発行し、すべての配備先で入れ替えてください。
+https://rocket-boys.co.jp/security-measures-lab/secom-nii-upki-certificate-serial-number-ation-20261212/
+
+8. HashiCorp が HCP Terraform への不正アクセスで一部顧客への影響を確認、サービスは停止中
+HCP Terraform を利用している場合は、保存しているクラウド認証情報やトークンのローテーションを検討してください。
+https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html
+
+9. MediaTek mt_wifi AP ドライバに WPA2 / WPA3 認証回避、SAE 鍵復元などの脆弱性
+MediaTek 製チップを使うルーターやアクセスポイントが対象で、各メーカーのファームウェア更新を確認してください。
+https://seclists.org/oss-sec/2026/q4/1132
+
+10. Emacs で VHDL プロジェクトファイルを開くだけで任意コードが実行される脆弱性（CVE-2026-149590）
+信頼できないリポジトリのファイルを開く際は注意し、ディストリビューションの更新を適用してください。
+https://seclists.org/oss-sec/2026/q4/1133
+
+11. npm 認証ライブラリでアカウント乗っ取りのおそれ（@convex-dev/auth、better-auth CVE-2026-150674 / 150675）
+該当ライブラリを使用している場合は修正版（better-auth 1.7.16 など）へ更新してください。
+https://github.com/advisories/GHSA-hmvv-g278-4x95
+
+■ ⚪ 参考情報
+
+12. Microsoft が Turla 系グループの Windows バックドア ShadowWraith を解説
+オペレーターから送られた C# コードをメモリ上でコンパイル・実行する .NET 製バックドアです。
+https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html
+
+13. 東京ディズニーリゾートで委託先「eventos」への不正アクセスにより個人情報漏えいのおそれ
+ほかに奈良県看護協会の研修システム、東邦大学の委託先、江東区立保育園（KARTE 経由）での漏えいが公表され、サントリーは12/12に出荷を再開しました。
+https://rocket-boys.co.jp/security-measures-lab/tokyo-disneyland-disneysea-eventos-data-breach-2026/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
