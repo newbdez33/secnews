@@ -1,0 +1,58 @@
+【日次セキュリティ情報】2026/12/14（月）｜緊急 2件・重要 5件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/13 09:13 ～ 2026/12/14 09:15（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. NemesIIS（CVE-2026-142748、CVSS 9.8）の悪用が拡大、国内でも被害を確認
+JPCERT/CC が国内組織の被害を公表し、Huntress は約3,066組織・3,395台以上への影響を観測、Exchange Server ではランサムウェアの展開も確認されています。.NET Framework の更新と IIS の定例外更新の両方を適用して再起動し、侵害が疑われるサーバーではマシンキーを交換してください。
+https://scan.netsecurity.ne.jp/article/2026/12/14/57028.html
+
+2. D-Link・Tenda 製ルーターなどに CVSS 9.8～10.0 の脆弱性
+D-Link DIR-820LW の認証不要なコマンドインジェクション（CVE-2026-151073）、Tenda AC8（CVE-2026-150737）、BlackVue K970X Plus（CVE-2026-150458）などが公開されました。サポート終了や修正版のない機種が多いため、管理画面をインターネットに公開せず、機器の更新を検討してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-151073
+
+■ 🟠 重要（High）
+
+3. Image::ExifTool で画像メタデータ内の Perl コードが実行される脆弱性（CVE-2026-151084）
+13.20 以上 13.68 未満が対象です。信頼できない画像を処理するサーバーでは 13.68 へ更新してください。
+https://seclists.org/oss-sec/2026/q4/1136
+
+4. Perl Mail::DKIM2 で署名を壊さずにメールを改ざんできる脆弱性など4件（CVE-2026-129847 ほか）
+利用している場合は 0.37 へ更新してください。
+https://seclists.org/oss-sec/2026/q4/1139
+
+5. Wantedly が不正アクセスにより全サービスを停止
+名刺管理、Wantedly Hire、Engagement Suite などが停止中で、漏えい範囲は調査中です。利用している場合はパスワードを変更し、フィッシングメールに注意してください。
+https://www.itmedia.co.jp/news/article/2612/14/2000003985/
+
+6. ANA マイレージクラブと ANA Cargo の国内貨物システムで不正アクセス、サービス停止
+会員向けサービスと国内貨物の受付が停止しています。貨物側の公表は https://www.anacargo.jp/ja/news/ana_fly_cargo_227235.html です。
+https://www.ana.co.jp/ja/jp/special-notice/001661.html?p1=top&p2=ja&p3=global
+
+7. Preferred Networks で不正アクセスと情報漏えい、AI クラウド「PFCP」と「プリロカ」を緊急停止
+漏えいした項目や侵入経路は未公表です。利用している場合は影響の確認と認証情報のローテーションを検討してください。
+https://rocket-boys.co.jp/security-measures-lab/pfn-cyberattack-information-leak-pfcp-priloka-20261211/
+
+■ ⚪ 参考情報
+
+8. じゃらんnet・じゃらんレンタカーで最大4,559人の個人情報漏えいのおそれ（一部はカード番号の一部と有効期限を含む）
+https://rocket-boys.co.jp/security-measures-lab/recruit-jalan-net-rentalcar-data-breach-4559-202612/
+
+9. ソースネクストが最終報を公表、2,252万件の漏えいの原因は認証のない API が約3年間公開されていたこと
+https://rocket-boys.co.jp/security-measures-lab/sourcenext-data-breach-final-report-api-password-20261211/
+
+10. カインズ（約38.8万件）、戸田建設（6,063名）、e-mansion（16,328名）、ビックカメラグループなどで不正アクセスによる漏えいを公表
+https://rocket-boys.co.jp/security-measures-lab/cainz-membership-data-breach-388135-second-report-20261213/
+
+11. Cloudflare が 2027/1/2 にベルギーでの 1.1.1.1 DNS サービスを停止
+https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
