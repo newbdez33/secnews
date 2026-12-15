@@ -1,0 +1,59 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/14 09:15 ～ 2026/12/15 09:20（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Vite の脆弱性 CVE-2026-140097（CVSS 9.1）悪用、AI コーディングツールの認証情報を狙うバックドアを設置
+ネットワークに公開された Vite 開発サーバー（--host / server.host 指定）が狙われ、Claude Code、OpenAI Codex、Gemini CLI などのトークンを窃取する実装が確認されています。Vite を最新版に更新し、開発サーバーを外部公開しないでください。公開していた環境では各 AI ツールのトークンを再発行してください。
+https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html
+
+2. NemesIIS（CVE-2026-142748）の悪用拡大、米政府サーバー 80 台以上と Etherscan のサーバーが侵害
+ASP.NET / IIS の NemesIIS と IIS2Bleed（CVE-2026-145705）を悪用した Web シェル設置やランサムウェア攻撃が続いています。IIS / ASP.NET サーバーは修正プログラムを適用し、Web シェルの有無を確認のうえ machineKey を変更してください。
+https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/
+
+3. Mitel MiCollab / MiVB SVI の脆弱性が悪用中、パッチ公開前の強化スクリプトを更新
+Mitel は悪用を確認しており、信頼できないネットワークから到達可能なシステムには直ちに緩和策（強化スクリプト）を適用するよう求めています。
+https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html
+
+4. pgAdmin 4 に認証回避の脆弱性 CVE-2026-145783（CVSS 9.3）など 14 件
+Kerberos 認証を有効にしたサーバーモード（4.30 以降）で、認証情報なしに既存ユーザーになりすませます。MFA 検証不備や OS コマンド実行の問題もあるため、9.20 へ更新してください。
+https://www.security-next.com/194109
+
+■ 🟠 重要（High）
+
+5. Microsoft 365 の不備「SoftSeal」により、SPF / DMARC / ARC を通過するなりすましフィッシングが 100 以上のブランドで発生（GitHub、Cisco 等）。サービス側で修正済みですが、認証を通過したメールでも注意するよう周知してください。
+https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/
+
+6. nginx 1.31.11 / 1.30.9 で 6 件の脆弱性を修正（HTTP/3・OCSP 関連の解放後使用、ヘッダ処理のバッファオーバーフロー等、NGINX Plus も対象）。計画的に更新してください。
+https://www.security-next.com/194116
+
+7. MongoDB Server で 40 件の脆弱性を修正、うち 4 件は認証不要でサービス停止の恐れ（CVSS 8.7）。9.0.9 / 8.3.18 / 8.0.40 / 7.0.50 へ更新してください。
+https://rocket-boys.co.jp/security-measures-lab/mongodb-server-40-vulnerabilities-cve-2026-147582/
+
+8. Python ライブラリ fastcore のパストラバーサル脆弱性 CVE-2026-65320 が公表から 5 か月未修正、PoC 公開済み。信頼できない TAR を同ライブラリで展開しないでください。
+https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/
+
+9. メールクライアント Mailbird Next 4.38.2 の公式 Windows インストーラーと更新が改ざんされ、マルウェアを配布。該当版を導入した端末は調査してください。
+https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/
+
+10. WordPress プラグイン Popup Maker（1.17.1～1.24.0）の公式通知フィードが悪用され、悪性 JavaScript が配布。1.25.0 へ更新し、サイトを点検してください。
+https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/
+
+■ ⚪ 参考情報
+
+11. GMO「お名前.com レンタルサーバー」「ConoHa WING」が不正アクセスの可能性で全 Web サーバーを停止。12/15 夕方以降、侵害前のバックアップから新環境で順次再開予定で、Web / DB データへのアクセス有無は調査中です。利用している場合は再開後のサイト確認と各種パスワード変更を検討してください。
+https://www.itmedia.co.jp/news/article/2612/14/2000003995/
+
+12. ヨドバシカメラで顧客メールアドレス約 1,043 万件が流出。ほかにカクヤス通販約 129 万アカウント、ジャストシステム直販サイト最大約 148 万件、日本損害保険協会などで情報漏えいが公表されています。関連を装うフィッシングに注意してください。
+https://www.itmedia.co.jp/news/article/2612/14/2000003999/
+
+13. npm は 2027/2/28 に、2FA を回避する granular access token による直接公開を終了予定。CI からの公開は trusted publishing への移行が必要です。
+https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
