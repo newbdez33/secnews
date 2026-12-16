@@ -1,0 +1,57 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/15 09:20 ～ 2026/12/16 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. NemesIIS（CVE-2026-142748、CVSS 9.8）を悪用する自己拡散型ワームが出現、トレンドマイクロも侵害を公表
+ESETによると、ワーム「NemesIIS Autohunt」は日本を含む国々のIPレンジを自動スキャンし、IIS/ASP.NETサーバーに侵入して追加マルウェアを送り込みます。トレンドマイクロもNemesIIS悪用によりパートナー向けサイトの情報が漏えいしたと公表しました。12月の.NET Framework更新を未適用のIISサーバーは直ちに適用し、Webシェルの有無を確認してください。
+https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/
+
+2. Citrix NetScaler SVMの認証回避（CVE-2026-141110、CVSS 9.4）が実際に悪用
+公開PoCを使ったAIエージェントとみられる攻撃者が、6時間にわたり偵察、設定窃取、バックドア設置などを行ったと報告されています。14.1-73.64／13.1-64.43以降へ更新し、SVM管理インターフェースを信頼できないネットワークに公開しないでください。
+https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html
+
+3. Chrome 159.0.8154.107/108で脆弱性236件を修正（クリティカル22件）
+細工されたページを開くだけでサンドボックス外でコードを実行されるおそれのある脆弱性が含まれます。ブラウザおよびChromium系アプリを速やかに更新してください。
+https://www.security-next.com/194253
+
+4. Oracle 2026年12月 Critical Patch Update
+Database ServerのXML DB（CVSS 9.8）やOracle Text（9.9）、Internet Directory、Forms、Managed File Transferなど、CVSS 9以上の脆弱性が多数修正されました。利用製品ごとにパッチ適用を計画してください。
+https://www.oracle.com/security-alerts/cspunov2026.html
+
+5. GitLab 緊急アップデート（19.6.4／19.5.11／19.4.13）
+同梱のExifToolにクリティカルな脆弱性（CVE-2026-151084）があり、細工された画像メタデータによりコードを実行されるおそれがあります。セルフホストのGitLabは速やかに更新してください。
+https://www.security-next.com/194234
+
+■ 🟠 重要（High）
+
+6. Apple、iOS/iPadOS 27.3やmacOSなどで脆弱性347件を修正。Chromeで悪用されたlibxsltの脆弱性（CVE-2026-125350）も含まれます。各端末を更新してください。
+https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/
+
+7. bex-co/bexリポジトリが改ざんされ、公開GitHub Actionsログ経由でクラウドやKubernetesの認証情報が流出。利用者は認証情報を確認・ローテーションしてください。
+https://socket.dev/blog/bex-compromise?utm_medium=feed
+
+8. DEUTZのエンジン診断ソフト「SerDia」の更新配信基盤が乗っ取られ、数百組織に情報窃取マルウェアが配布されました。
+https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/
+
+9. Apache Tomcatで8件のCVEを公開。TLSモードのクラスタが未認証のUDPメッセージを受け付ける問題（CVE-2026-140028）やHTTP/2のメモリ解放漏れなどが含まれます。最新版へ更新してください。
+https://seclists.org/oss-sec/2026/q4/1204
+
+10. Microsoft、12月のホットパッチ（KB5135659、KB5143587、KB5143900）適用後にWindowsが起動しない問題を修正する定例外ホットパッチを配信しました。
+https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/
+
+■ ⚪ 参考情報
+
+11. 署名のノンス生成の欠陥により、研究者がビットコインTaprootの秘密鍵678件（約103 BTC相当）を復元。Ledgerも同日、Taproot秘密鍵の導出に関する技術報告を公開しています。
+https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html
+
+12. 国内では安楽亭（約56万件）、三菱自動車ファイナンス（ChatPlus経由、最大約2.7万件）、バローHD（約14万件）などで個人情報漏えいの公表が続いています。
+https://scan.netsecurity.ne.jp/article/2026/12/16/57066.html
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
