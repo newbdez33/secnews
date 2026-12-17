@@ -1,0 +1,64 @@
+【日次セキュリティ情報】2026/12/17（木）｜緊急 7件・重要 4件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/16 09:10 〜 2026/12/17 09:20（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Cisco ASA/FTDのVPN Webサーバーにリモートコード実行の脆弱性（CVE-2026-131524、CVSS 10.0）、悪用を確認
+リモートアクセスVPNを有効にしている機器では、認証なしでroot権限のコード実行が可能です。CISAもKEVに追加しており、該当機器は直ちに修正版へ更新してください。
+https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Firewall%20Adaptive%20Security%20Appliance%20and%20Secure%20Firewall%20Threat%20Defense%20Software%20VPN%20Web%20Server%20Remote%20Code%20Execution%20Vulnerability%26vs_k=1
+
+2. NemesIIS（CVE-2026-142748、CVSS 9.8）がランサムウェア攻撃に悪用、侵入から約1分で暗号化
+国内でも大林組などが同脆弱性の悪用が疑われる被害を公表しています。IIS/ASP.NETサーバーに12月の.NET Framework更新が適用済みか確認し、Webシェルの有無を調査してください。
+https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS
+
+3. Oracle Databaseに認証不要のOSコマンド実行の脆弱性「Oracle24Shell」（CVE-2026-127507）
+XML DBに起因し、約24年前から存在していました。12月のCSPUで修正済みのため、Oracle Databaseを速やかに更新し、XDBのリスナーへのアクセスを制限してください。
+https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html
+
+4. VMware vCenter（CVE-2026-123903、CVSS 9.8）とONLYOFFICE Workspaceの脆弱性が悪用
+CISAがKEVに追加しました。vCenterの管理画面を外部に公開しないようにし、速やかに更新してください。
+https://www.security-next.com/194258
+
+5. FortiWebのパストラバーサル脆弱性（CVE-2026-142383）が悪用
+管理者アカウントの作成、TLS秘密鍵や保存済み認証情報の窃取が確認されています。更新済みの環境でも不審な管理者アカウントの有無を確認し、証明書の再発行を検討してください。
+https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/
+
+6. SAP NetWeaver AS ABAPの認証欠如の脆弱性（CVE-2026-120017、CVSS 10.0）が悪用
+特権アカウントを狙った攻撃が確認されています。先月公開済みのパッチを未適用の場合は直ちに適用してください。
+https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html
+
+7. PgBouncer 1.26.2より前のバージョンに重大な脆弱性4件（CVSS 9.1〜9.9）
+SCRAMの空パスワードでのログインやLDAPルールの不備などにより認証を回避される恐れがあります。PgBouncerを利用している場合は1.26.2へ更新してください。
+https://github.com/advisories/GHSA-h656-5jjg-hj6x
+
+■ 🟠 重要（High）
+
+8. Linuxカーネルのローカル権限昇格「Dirty Wrap」（CVE-2026-145930）が公開。主要ディストリビューションで一般ユーザーがrootを取得でき、条件次第でDockerコンテナからの脱出も可能とされています。各ディストリビューションのカーネル更新を適用してください。
+https://seclists.org/oss-sec/2026/q4/1214
+
+9. Redisのエンジニア2名のGitHubアカウントが乗っ取られ、9リポジトリにシークレットを窃取するワークフローが追加されました。Julia言語のCIでもAWSキーやPyPIトークンが盗まれています。GitHub Actionsのシークレット権限と環境保護ルールを見直してください。
+https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html
+
+10. PHPが12月17日23時（JST）にサポート中の全バージョン向けセキュリティ更新（最高深刻度Critical）を公開予定です。公開後速やかに更新してください。
+https://rocket-boys.co.jp/security-measures-lab/php-critical-security-update-advance-notice-20261217/
+
+11. 未修正のiOSサンドボックス脱出ゼロデイ「hotd0g」が研究者により公開されました。修正までは提供元不明のアプリに注意してください。
+https://www.ithome.com.tw/news/181381
+
+■ ⚪ 参考情報
+
+12. CISAがKEVに22件を一括追加しました。Windows（CVE-2026-145705）、Apache HTTP Server、Next.js、Veeam Service Provider Console、F5 BIG-IP、Grafana、Argo CDなどが含まれます。
+https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog
+
+13. 名鉄観光サービスで最大約400万件（パスポート番号を含む）の漏えいの可能性が公表されました。ほかに忍者ブログのパスワード流出、お名前.com/ConoHa WINGの再開遅延なども続いています。
+https://scan.netsecurity.ne.jp/article/2026/12/17/57081.html
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
