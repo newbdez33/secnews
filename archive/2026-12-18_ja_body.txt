@@ -1,0 +1,64 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/17 09:20 〜 2026/12/18 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Barracuda Email Security Gateway（ESG）にOSコマンドインジェクションの脆弱性（CVE-2026-151754、CVSS v3.1 9.8／v4.0 9.2）、悪用を確認
+メールログ処理機能に認証不備があり、認証なしで任意コマンドを実行される恐れがあります。実攻撃でroot権限取得やログ削除が確認されCISA KEVにも追加されたため、直ちに修正を適用し侵害の有無を調査してください。
+https://www.security-next.com/194356
+
+2. Drupal Core「JSON:API」に認証欠如の脆弱性（CVE-2026-154269）、悪用を確認
+JSON:APIモジュールを有効にしている場合、認証なしで非公開データにアクセスされる恐れがあり、CISA KEVにも追加されました。Drupal 12.0.1／11.5.1／11.4.15およびサポート終了直後の10系修正版へ速やかに更新してください。
+https://www.security-next.com/194335
+
+3. Windows「IIS2Bleed」（CVE-2026-145705）、Microsoftが実攻撃での悪用を確認
+CISA KEVへの追加に続き、Microsoftも実環境での悪用を正式に確認しました。IISを稼働しているWindowsサーバーに12月のセキュリティ更新プログラムが適用済みか直ちに確認してください。
+https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/
+
+4. Node.js 26のJSON.parse()に認証不要のリモートコード実行の脆弱性（CVE-2026-143945）
+不正な入れ子構造のJSON入力を処理する際にメモリ破壊（UAF）が生じ、リモートコード実行につながる恐れがあります。影響を受ける26.x系を利用している場合は26.15.1以降へ速やかに更新してください（24.x／22.x系は対象外）。
+https://seclists.org/oss-sec/2026/q4/1240
+
+5. PHPがクリティカル5件を含む計15件の脆弱性を修正（8.6.1／8.5.14／8.4.29／8.3.38／8.2.37）
+Apache mod_phpのRCE脆弱性やmysqlndのgb18030文字セットでのSQLインジェクション（CVE-2026-151070、CVSS 4.0 9.3）、Shift_JIS関連のコマンドインジェクション（CVE-2026-128988）などが修正されました。国内でも官民で一時停止が相次いでおり、PHP実行環境を速やかに更新してください。
+https://www.security-next.com/194396
+
+6. Microsoft Purview（CVE-2026-125148、CVSS 9.8）およびDataverse（CVE-2026-122186、CVSS 9.3）の権限昇格脆弱性
+認証バイパスやSQLインジェクションにより未認証の攻撃者がネットワーク経由で権限昇格できる問題が公表されました（同日M365 CopilotやEntra ID等の脆弱性も公開）。クラウド側で対処済みですが、不審な操作履歴がないか監査ログを確認してください。
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148
+
+7. Ping Identity PingAMの脆弱性（CVE-2026-133146）がCISA KEVに追加
+不正入力の制限不備により実攻撃での悪用が確認されています。PingAMを利用している環境ではベンダーのセキュリティ情報に従い速やかに対処してください。
+https://www.cve.org/CVERecord?id=CVE-2026-133146
+
+■ 🟠 重要（High）
+
+8. Redis開発環境侵害の続報：顧客26データベースのバックアップ8.4MBが流出、APT・RPM署名鍵を交換
+先日のGitHubアカウント乗っ取りに伴う続報として、顧客バックアップの一部流出とLinux向けパッケージ署名鍵の交換が公表されました。公式リポジトリを利用している環境では署名鍵の更新や影響通知を確認してください。
+https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/
+
+9. セコムトラストシステムズ、電子証明書約14万件を12月19日までに失効（JPRS・NII発行分含む）
+11月5日以前に発行されたTLSおよびS/MIME証明書でシリアル番号が予測可能だったため失効対象となります。該当証明書を利用しているサイトやメールシステムは期限までに差し替えを完了してください。
+https://www.security-next.com/194365
+
+10. Android版WeChatのゼロクリックRCE（CVE-2026-51936）がスパイウェア攻撃に悪用／133種のエクスプロイトを使うAndroidマルウェア「GhostBroker」も確認
+WeChatのフレンド申請のみでコード実行が可能なゼロクリック攻撃が確認されたほか、多数の既知脆弱性で端末をroot化する新種マルウェアも報告されています。業務端末のOSおよびアプリを最新状態に保ってください。
+https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html
+
+■ ⚪ 参考情報
+
+11. 米国司法省へのサイバー攻撃（NemesIIS悪用と報道）および海外での大規模情報流出
+米国司法省の緊急警報システムへの侵入が確認されたほか、海外ではAbbott（1,450万人規模）、カナダ・アルバータ州（500万人超）、Booking.com委託先での本人確認情報流出が相次いで公表されました。
+https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/
+
+12. 国内での大規模情報流出および金融機関アプリ停止が相次ぐ
+日本ピザハットで顧客データ407万件、NHK文化センターで約121万人分の情報流出が公表されたほか、SBIネオバンキングシステムへのサイバー攻撃により山口・もみじ・北九州の3行で銀行アプリが全面停止となりました。
+https://www.itmedia.co.jp/news/article/2612/17/2000004131/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
