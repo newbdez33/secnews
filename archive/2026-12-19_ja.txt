@@ -1,0 +1,66 @@
+【日次セキュリティ情報】2026/12/19（土）｜緊急 7件・重要 3件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/18 09:10 〜 2026/12/19 09:12（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Acronis Backup（cPanel & WHMプラグイン）に権限昇格・OSコマンドインジェクションの脆弱性（CVE-2026-152070／CVE-2026-152079、CVSS 8.8）、悪用を確認しCISA KEVに追加
+低権限のホスティングアカウントからLinuxサーバー上で権限昇格や任意コマンド実行につながる恐れがあり、標的型攻撃での悪用が確認されました。Acronis Backupプラグインを利用している環境は修正版1.9.3.1039へ直ちに更新してください。
+https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html
+
+2. Mitel MiCollabおよびMiVoiceの計8件の脆弱性（CVSS 9.0〜9.9のRCE・任意ファイルアップロード含む）が悪用、すべてCISA KEVに追加
+任意ファイルアップロード（CVE-2026-146868、CVSS 9.9）や会議機能の認証不要コマンドインジェクション（CVE-2026-146888、CVSS 9.0）、SQLインジェクション、ハードコード認証情報など計8件が実攻撃で悪用されています。対象製品を利用している場合はメーカー提供の強化スクリプトおよび修正パッチを直ちに適用してください。
+https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog
+
+3. ServiceNow AI Platformにサンドボックス回避・認証不要RCEの脆弱性（CVE-2026-138442、CVSS 9.3）、限定的な悪用を確認
+未認証の攻撃者がスクリプトのサンドボックス制限を回避して任意コードを実行できる脆弱性で、パッチ公開前に限定的な悪用が確認されています。ServiceNowインスタンスを運用している場合は修正済みリリースへの適用状況を速やかに確認してください。
+https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html
+
+4. SonicWall「SMA 1000」管理インターフェースに認証回避の脆弱性（CVE-2026-152654）、悪用の疑いを確認
+SMA 6210／7210／8200vの12.4.3-03670およびそれ以前のバージョンに影響し、管理用REST APIやSSHが到達可能な場合、未認証の遠隔攻撃者にOSを乗っ取られる恐れがあります。速やかに修正版へ更新し、管理インターフェースの外部公開を制限してください。
+https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html
+
+5. Apache Traffic Serverが計39件の脆弱性を修正（CVSS v3.1 10.0の2件および9.3の1件を含む）
+HTTPリクエストスマグリング（CVE-2026-150577、CVSS v3.1 10.0）やIPアクセス制御回避（CVE-2026-150543、CVSS v3.1 10.0）、広範なバージョンに影響するCVE-2026-150536（CVSS v3.1 9.3／v4.0 9.2）などが修正されました。利用中の環境は9.2.17または10.2.2へ速やかに更新してください。
+https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html
+
+6. LiteLLM Proxyに管理者乗っ取り・AI APIキー窃取の恐れがあるクリティカル脆弱性（CVSS 9.9／9.8含む計5件）
+有効な仮想キーを持つ呼び出し元がゲートウェイの完全な管理者権限を奪取し、マスターキーや各AIプロバイダーのAPIキーを読み取れる恐れがあります。LiteLLM Proxyを運用している場合は1.108.33／1.112.9／1.113.7以降へ速やかに更新し、必要に応じてAPIキーをローテーションしてください。
+https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html
+
+7. VMware ESX／vCenter／Workstation等に計13件の脆弱性、仮想マシン脱出・ホスト側RCEにつながるクリティカル脆弱性（CVE-2026-149556、CVSS 9.3）を含む
+SVGA仮想グラフィックアダプタのヒープ領域外メモリアクセス（CVE-2026-149556、CVSS 9.3）により、仮想マシン内のローカル管理者がホスト側で任意コードを実行できる恐れがあります。VMware仮想化基盤を運用している環境はBroadcomの最新パッチを速やかに適用してください。
+https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html
+
+■ 🟠 重要（High）
+
+8. Google Chromeデスクトップ版にクリティカル脆弱性を含む緊急セキュリティ更新
+前回からわずか2日での緊急更新となり、クリティカル評価の脆弱性を含む複数の問題が修正されているため、速やかにブラウザを再起動して更新を適用してください。
+https://www.security-next.com/194409
+
+9. コンテナランタイム「runc」がv1.6.1／v1.5.4／v1.4.5を公開、高深刻度脆弱性（CVE-2026-151720）を修正
+PodmanやCRI-Oなどで利用されるtmpcopyupマウントオプションに関する高深刻度の脆弱性が修正されたため、コンテナ実行環境の更新を検討してください。
+https://github.com/opencontainers/runc/releases/tag/v1.4.5
+
+10. AWS Lambda Deploy GitHub Actionに一時AWS認証情報漏洩の脆弱性（CVE-2026-155687／CVE-2026-155688）
+バージョン1.2.0未満でデプロイパッケージ作成時にシンボリックリンク経由で一時的なAWS認証情報が漏洩する恐れがあるため、該当Actionを利用するCI/CDワークフローは1.2.0以降へ更新してください。
+https://aws.amazon.com/security/security-bulletins/rss/2026-234-aws/
+
+■ ⚪ 参考情報
+
+11. セコムトラストシステムズおよびJPRS、問題のあるサーバ証明書の一部失効を延期
+18日時点でセコムの未失効証明書が10万5,409件残る中、重要インフラや官公庁等への影響を避けるため一部証明書の失効期限がJPRSは22日、セコムは26日まで延期されましたが、対象サイトは引き続き早急な差し替えが必要です。
+https://www.itmedia.co.jp/news/article/2612/18/2000004197/
+
+12. 国内外で大規模サイバー攻撃・情報流出が相次ぐ
+国内ではカバヤ食品が全商品の出荷を停止したほか、厚労省の介護関連8システム停止、メルカリでのAPI設定不備による7,216人分の流出、JR東日本えきねっとでのIDログイン停止が発生し、海外でも英国歳入関税庁（850万人）、Quest Diagnostics（245万人）、Deloitte（39万人）の流出やポーランド大手エネルギー企業への攻撃が報じられました。
+https://rocket-boys.co.jp/security-measures-lab/mhlw-care-service-systems-cyberattack-384-ids-eight-systems-suspended-20261218/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
