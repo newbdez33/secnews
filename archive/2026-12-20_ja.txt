@@ -1,0 +1,58 @@
+【日次セキュリティ情報】2026/12/20（日）｜緊急 3件・重要 4件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/19 09:12 〜 2026/12/20 09:09（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Google Chrome（Android／Windows）にサンドボックス外で任意コード実行が可能なクリティカル脆弱性（CVE-2026-141691／CVE-2026-141710、CVSS 9.6）
+Android版ANGLEおよびWindows版SurfaceCaptureのUse-after-free脆弱性により、細工されたWebページ経由でサンドボックス外で任意コードが実行される恐れがあります。Android版およびWindows版のChromeが158.0.8127.107以降へ更新されているか速やかに確認してください。
+https://github.com/advisories/GHSA-r3hf-8f58-85fm
+
+2. LinuxカーネルのクリティカルなTCP脆弱性（CVE-2026-98432）、MPTCP無効環境でも単一の通常TCP接続で発火可能と判明
+Google Project Zeroの研究により、Multipath TCPを無効化していても単一の通常IPv4 TCP接続で競合状態のUse-after-freeを発火させられることが検証環境で確認されました。修正パッチは10月に公開済みのため、未適用のLinuxサーバーは速やかにカーネル更新を実施してください。
+https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html
+
+3. OpenAI CodexやClaude Code等のGitHub Issuesで偽の修正手順を装いマルウェアを配布する攻撃を確認
+36の攻撃者アカウントが45のリポジトリ（Codex、Claude Code、Bambu Studio、v2rayN等）でエラー内容に合わせた偽の解決策を投稿し、悪性PowerShellコマンドの実行を誘導しています。開発者はIssue上の第三者コメントに記載されたコマンドを検証せずに実行しないよう徹底してください。
+https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/
+
+■ 🟠 重要（High）
+
+4. Apple App StoreにMeta Museを装う偽アプリ5件が出現、2FAを回避しFacebookアカウントを乗っ取り
+審査通過後にサーバー側で正規Metaログイン画面へ切り替えて認証情報を窃取する手口が確認され（現在は削除済み）、業務端末でのAI関連アプリのインストール元に注意が必要です。
+https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html
+
+5. Apache Pinotに行レベルセキュリティ回避の脆弱性（CVE-2026-140125、Important）
+1.4.0〜1.5.1において単一ステージのGAPFILLクエリ実行時に行フィルタが適用されず制限データを読まれる恐れがあるため、修正版1.6.0への更新を検討してください。
+https://seclists.org/oss-sec/2026/q4/1251
+
+6. Go標準ライブラリ「crypto/tls」のECH処理における状態ロールバック不備、更新版PoCが公開
+RFC 9849 §6.1.5に関わるECH HelloRetryRequest後の拒否時に状態が巻き戻されない問題の更新版PoCが公開されており、GoでECHを利用している環境は上流の修正動向を注視してください。
+https://seclists.org/oss-sec/2026/q4/1253
+
+7. MBS社製産業用ゲートウェイのセッション乗っ取り（CVE-2026-77039、CVSS 8.1）およびPerl「Net::SSLeay::Handle」のCRLFインジェクション（CVE-2026-92292）
+MBS製ゲートウェイ6.0.12未満の管理画面CookieのSecure属性欠如によるセッション乗っ取りや、Perl Net::SSLeay::Handle 2.00未満のプロキシCONNECT時のCRLFインジェクションが公表されており、対象環境は更新を確認してください。
+https://github.com/advisories/GHSA-vp96-93qv-ch2w
+
+■ ⚪ 参考情報
+
+8. ノジマ・トーハン・コナミスタイル・ドンキ「majica」など国内大手で大規模情報漏えいが相次ぐ
+ノジマのモバイル会員情報最大1,848万件、トーハン書籍通販サイトの会員約300万人、コナミスタイルの最大224万アカウント（2003年以降）、PPIHの電子マネー「majica」約74万8,000件（銀行口座・クレカ・パスポート番号含む）など、国内企業への不正アクセス被害が立て続けに公表されました。
+https://www.itmedia.co.jp/news/article/2612/19/2000004205/
+
+9. Booking.com本人確認委託先への攻撃およびSDエンターテイメントのランサムウェア被害、JR東日本えきねっとは計1万5,030人分の漏えいを確認
+Booking.comでは外部の本人確認委託先への攻撃でパスポート画像等が漏えいした恐れがあるほか、SDエンターテイメントはサーバー脆弱性を悪用されたランサムウェア被害、JR東日本はえきねっと（1万3,336人）およびロッカー予約サイト（1,694人）のJRE ID漏えい件数を公表しました。
+https://rocket-boys.co.jp/security-measures-lab/booking-com-third-party-identity-verification-data-breach-20261217/
+
+10. 政府、「能動的サイバー防御」関連法の改正に向け来週にも有識者会議で議論開始
+相次ぐ不正アクセスや情報漏えいを受け、国内で完結する通信情報の取得などを見据えた関連法改正の議論が来週にも開始される見通しです。
+https://news.web.nhk/newsweb/na/nd-20261219de94198
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
