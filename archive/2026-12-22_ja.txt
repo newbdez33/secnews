@@ -1,0 +1,67 @@
+【日次セキュリティ情報】2026/12/22（火）｜緊急 5件・重要 4件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/21 09:08〜2026/12/22 09:10（JST）
+
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Keycloak における認証回避の脆弱性（CVE-2026-127227、CVSS 9.6）— 実環境での悪用報告
+外部 ID プロバイダー連携（Identity Brokering）時に認証済みユーザーの紐付けが適切に行われず、攻撃者がパスワードや多要素認証を回避して管理者を含むアカウントを乗っ取れる脆弱性について、実環境での悪用が報じられています。Keycloak を利用している場合は 12 月 15 日公開の修正版へ直ちにアップデートしてください。
+https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/
+
+2. OpenWrt 25.12.7 セキュリティリリース（uhttpd の未認証 root リモートコード実行等、CVSS 9.8）
+管理用 Web サーバー uhttpd の /ubus JSON-RPC エンドポイントにヒープ破壊の脆弱性（GHSA-788h-w5m4-j5xv、CVSS 9.8）があり、管理画面へ到達可能な攻撃者が未認証で root 権限のコマンドを実行できる恐れがあります。dnsmasq や busybox、hostapd 等の修正も含まれるため、対象機器は速やかに 25.12.7 へ更新してください。
+https://seclists.org/oss-sec/2026/q4/1257
+
+3. Webmin 2.680 以前における PAM 認証回避の脆弱性（CVE-2026-156569、CVSS 9.8）
+Webmin の miniserv における PAM 認証処理に認証回避の欠陥が存在し、リモートの攻撃者が未認証で管理機能へアクセスできる恐れがあります。Webmin を運用しているサーバーでは速やかに修正版へ更新し、管理ポートを外部非公開としてください。
+https://github.com/advisories/GHSA-jm36-574g-7jfh
+
+4. Google メッセージにおける RCS 添付ファイル処理のゼロクリックコード実行連鎖
+Android 版 Google メッセージで受信した RCS 添付ファイルの保存処理にパストラバーサル欠陥があり、複数の弱点を連鎖させることでユーザー操作なしにアプリ内でコードを実行できる手法が公開されました。Google は最新バージョンで対策済みのため、Android 端末のアプリを最新状態に保ってください。
+https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html
+
+5. MCP サーバーおよびオープンソース製品における複数の緊急脆弱性（CVSS 9.8〜9.9）
+AWS Serverless MCP Server 0.2.5 未満のテンプレートインジェクション（CVE-2026-155803）、mcp-python-interpreter 1.2.4〜1.2.5 の認証欠如（CVE-2026-155815、CVSS 9.8）、gpt4free 9.2.8 以前の /mcp 認証欠如（CVE-2026-156570、CVSS 9.8）に加え、OpenPanel（CVE-2026-156530、CVSS 9.9）、Khoj（CVE-2026-156964、CVSS 9.8）、Ikaros（CVE-2026-156925、CVSS 9.8）等の緊急脆弱性が公開されました。該当ツールの利用有無を確認し、最新バージョンへの更新と外部公開の制限を行ってください。
+https://aws.amazon.com/security/security-bulletins/rss/2026-237-aws/
+
+■ 🟠 重要（High）
+
+6. Ivanti クラウド版 ITSM が認証情報窃取により全面停止、AI 攻撃フレームワーク「ARTEX」の悪用も拡大
+Ivanti のクラウド版 ITSM がサイバー攻撃で顧客の連携認証情報を窃取され一部顧客の Microsoft 365 への不正アクセスに悪用されたためサービスを全面停止したほか、AI 攻撃フレームワーク「ARTEX」を用いた半導体企業・政府機関への攻撃も報告されており、連携認証情報のローテーションと監視強化が必要です。
+https://rocket-boys.co.jp/security-measures-lab/ivanti-itsm-cloud-cyberattack-microsoft365-artex-20261221/
+
+7. 未マージの Pull Request を悪用した GitHub Actions ビルド乗っ取り攻撃
+Gemini CLI や Genesis、tRPC などのオープンソースリポジトリに対し、攻撃者が短時間で開閉する未マージの Pull Request を通じて CI ビルド内で悪性スクリプトを実行し API キー等の窃取を試みた事案が確認されており、外部 PR に対するワークフロー実行条件とシークレット権限の見直しが推奨されます。
+https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html
+
+8. AI エージェント向けスキル登録サイト「skills.sh」に約 5,000 件の偽スキルが出回り Windows 情報窃取マルウェアを配布
+AI コーディングエージェント向けディレクトリ skills.sh および GitHub 上に約 5,000 件の偽スキルが大量登録され、インストール手順として Windows 向け情報窃取マルウェアを実行させる攻撃が継続しているため、外部スキルの導入時は提供元と実行スクリプトを厳格に確認してください。
+https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html
+
+9. 暗号資産ウォレット 150 種超を狙う Android/iOS マルウェアおよび旧 iOS 環境での銀行アプリ不正送金被害
+偽投資プラットフォーム「AuroraEx」経由で Android 向け root 化マルウェア（GhostBroker）と iOS 向けマルウェア（DarkSwordBroker）が 150 種以上の暗号資産ウォレットを狙っているほか、国内では旧 iOS 環境の銀行アプリ利用者に対する不正送金被害が複数報告されており、OS・アプリの最新化と公式ストア以外からの導入禁止を徹底してください。
+https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html
+
+■ ⚪ 参考情報
+
+10. LastPass マスターパスワードを狙うフィッシング攻撃とトレンドマイクロ法人パートナーポータルからの情報漏えい
+LastPass がマスターパスワード窃取を狙う新たなフィッシング攻撃に注意喚起したほか、トレンドマイクロの法人向けパートナーポータルで「NemesIIS」を悪用した攻撃による登録者情報漏えいが公表されました。
+https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/
+
+11. 国内企業・団体で大規模な不正アクセス・情報漏えいが相次ぐ（損保ジャパン最大 2,757 万件、東京商工リサーチ最大 434 万社ほか）
+損保ジャパン（委託先アンケートシステムへの再度の不正アクセスで最大約 2,757 万件）、東京商工リサーチ（企業情報検索サービスで最大約 434 万社）、NTT 西日本（コンビニ大学証明書サービスで 9 大学 12 万人分）のほか、ワークスアプリケーションズ（約 1 万件）、JETRO（1.6 万人）、プレイド KARTE、キャリタス、東建コーポレーション等で被害公表が続いています。
+https://www.itmedia.co.jp/news/article/2612/21/2000004258/
+
+12. 海外大手サービスでの大規模データ漏えい（Yazio 2,650 万人、Guitar Center 440 万人、Nestlé 100 万件、Coinbase 委託先ほか）
+食事管理アプリ Yazio（2,650 万人）、Guitar Center（約 440 万人）、Nestlé（100 万アカウント）、Coinbase（本人確認委託先 AU10TIX 経由の KYC 情報流出）、Eurostar（サードパーティ製ソフトウェア委託先経由）など、海外でも大規模なデータ漏えいが相次いでいます。
+https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
