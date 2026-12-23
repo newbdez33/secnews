@@ -1,0 +1,64 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/22 09:10 〜 2026/12/23 09:05（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Apple iOS／iPadOS のゼロデイ脆弱性（CVE-2026-145459）が標的型攻撃で悪用か、CISA KEV にも追加
+Apple は MobileBackup における SQL インジェクション／任意コード実行のゼロデイ脆弱性（CVE-2026-145459）を修正する iOS／iPadOS 27.3.1 等を公開しました。高度な標的型攻撃での悪用が疑われ CISA KEV にも追加されたため、業務利用の iPhone・iPad を速やかに最新バージョンへ更新してください。
+https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html
+
+2. Movable Type に複数の脆弱性（CVE-2026-139968、CVE-2026-144980 等）、一部で実攻撃を確認（JPCERT/CC 注意喚起）
+Movable Type のリスティングフレームワークおよび Data API に 4 件の脆弱性が見つかり、このうち CVE-2026-144980 について実攻撃が観測されています。JPCERT/CC からも注意喚起が出ているため、Movable Type を利用している外部公開サイトは直ちに修正版へアップデートしてください。
+https://www.jpcert.or.jp/at/2026/at260042.html
+
+3. CISA KEV に ServiceNow AI Platform の脆弱性（CVE-2026-138442）を追加
+CISA は ServiceNow AI Platform における安全でないリフレクションの脆弱性（CVE-2026-138442）について、悪用が確認されたとして KEV カタログに追加しました。ServiceNow を利用している場合は適用状況を確認し、速やかにベンダー提供の修正を適用してください。
+https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog
+
+4. Apache Traffic Server で 39 件の脆弱性を修正（CVSS 10.0 を 2 件含む）および OpenWrt 25.12.7 で未認証 root 実行欠陥を修正
+Apache Traffic Server の 3 ブランチで CVSS 10.0 の 2 件を含む計 39 件の脆弱性が修正されたほか、OpenWrt でも Web 管理画面経由で未認証のまま root コマンド実行が可能な 13 年来の脆弱性が修正されました。該当製品を運用している環境では、それぞれ 9.2.17／10.2.2 および 25.12.7 以降へ速やかに更新し、管理画面の外部公開を制限してください。
+https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html
+
+5. Proxmox VE・Adobe AEM Forms・NVIDIA Dynamo 等で緊急脆弱性（CVSS 9.8〜10.0）
+Proxmox VE spiceterm（CVE-2026-157312、CVSS 9.9）、Adobe Experience Manager Forms の任意コード実行 2 件（CVE-2026-119015／119016、CVSS 9.9）、NVIDIA Dynamo for Linux（CVE-2026-67467、CVSS 9.8）、LibVNCServer（CVE-2026-157866、CVSS 9.8）、GL.iNet 製ルーター（CVE-2026-156901、CVSS 10.0）等の緊急脆弱性が公開されました。利用有無を点検し、対象コンポーネントのアップデートまたはアクセス制限を実施してください。
+https://github.com/advisories/GHSA-3c7h-xfmm-jj3c
+
+■ 🟠 重要（High）
+
+6. Samba が今月 2 度目のセキュリティ更新を公開（未認証でのメモリ情報漏えい・AD DC での任意コード実行）
+Samba の Windows サービス制御マネージャー RPC インターフェースおよび 64 ビット AD DC の LDAP サーバーに重大な脆弱性が見つかり、修正版が公開されました。
+https://www.security-next.com/194582
+
+7. Broadcom、VMware プラットフォームの 13 件の脆弱性を修正（仮想マシン隔離突破の恐れ）
+VMware の仮想 GPU・共有フォルダ・仮想 NIC に関する重大な脆弱性が修正されており、仮想マシンからホスト側で任意コードを実行されるリスクがあるため計画的なパッチ適用が推奨されます。
+https://www.ithome.com.tw/news/181551
+
+8. PyMilvus 公式 Python SDK へのサプライチェーン攻撃と Vercel skills.sh での悪意ある AI スキル大量配布
+Milvus 公式 Python SDK「PyMilvus」のリリース基盤が侵害されクラウド・AI 開発者認証情報を狙う不正パッケージが配布されたほか、Vercel の skills.sh でも Windows 向け情報窃取マルウェアを配る約 9,100 件の偽 AI スキルが削除されました。
+https://socket.dev/blog/pymilvus-compromise?utm_medium=feed
+
+9. Ivanti ITSM クラウド環境が AI 活用型攻撃（Storm-3429）を受け全面停止、窃取認証情報による顧客環境侵入も確認
+Ivanti は AI を用いた自動化攻撃による統合用認証情報の窃取を受け ITSM クラウドサービスを全面停止しており、連携先クレデンシャルのローテーション確認が必要です。
+https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html
+
+10. containerd（v2.4.4／v2.3.9／v2.0.15）および AWS Deep Java Library（CVE-2026-158040）のセキュリティ更新
+containerd で CVE-2026-53490 等 3 件のセキュリティ修正を含む各ブランチのパッチ版が公開されたほか、AWS Deep Java Library でもバンドル済みクラスの読み込みに起因するコード実行の脆弱性（CVE-2026-158040）が公表されました。
+https://github.com/containerd/containerd/releases/tag/v2.4.4
+
+■ ⚪ 参考情報
+
+11. 国内で大規模な不正アクセス・情報漏えいが相次ぐ（マイナポータル一部停止、ユナイテッドアローズ約 542 万人、ノジマ最大 1,848 万件、REALITY 最大 700 万件ほか）
+マイナポータルで不正アクセス検知に伴う一部サービス停止が発生したほか、ユナイテッドアローズ（約 542 万人、一部クレジットカード情報含む）、ノジマ（最大約 1,848 万件）、REALITY（最大 700 万件）、学研 Gakken ID（262 万件）、コナミスタイル（224 万件）、カインズ（175 万件）、ココスジャパン（114 万件）、NHK ONE（1,871 件）等で被害公表が相次いでいます。
+https://news.web.nhk/newsweb/na/nd-20261222de95509
+
+12. W3C の HTML Validator 脆弱性悪用によるパスワードハッシュ流出、M365 MFA 回避フィッシングキット「Demon Cookies」、および海外大手での侵害事案
+W3C が公開 HTML Validator の脆弱性を突かれ全アカウントのパスワードを強制リセットしたほか、Microsoft 365 の MFA を回避する新型 AitM フィッシングキット「Demon Cookies」、および米国郵政公社（USPS）・豪 Dicker Data（Microsoft Cloud Partner 環境）・ClickDimensions（18 テナント）での不正アクセスが報告されています。
+https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
