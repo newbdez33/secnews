@@ -1,0 +1,66 @@
+【日次セキュリティ情報】2026/12/24（木）｜緊急 7件・重要 3件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/23 09:05 〜 2026/12/24 09:10（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. CISA KEV に 4 件の脆弱性を追加（Movable Type 2 件・Quantum CatDV Server 2 件）
+CISA は実攻撃での悪用が確認されたとして、Six Apart Movable Type の OS コマンドインジェクション（CVE-2026-125615）・観測可能な差異（CVE-2026-144980）および Quantum CatDV Server の認証欠如（CVE-2026-156441）・SQL インジェクション（CVE-2026-156442）の計 4 件を KEV カタログに追加しました。該当製品を運用している環境は直ちに修正版へ更新し、不審なアクセス痕跡がないか確認してください。
+https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog
+
+2. Trellix HX アプライアンスの複数脆弱性（CVE-2026-13403 等）がゼロデイ悪用、注意喚起
+カナダサイバーセキュリティセンターは、Trellix HX アプライアンスの 3 件の脆弱性（CVE-2026-13403、CVE-2026-107105、CVE-2026-107101）について実環境での悪用報告があるとして注意喚起を行いました。Trellix はパッチおよび悪意あるコードの検出・除去アップデートを公開しているため、利用組織は適用状況を確認のうえ IoC の調査を実施してください。
+https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/
+
+3. 複数ニュースサイトの改ざんにより iPhone 向け攻撃チェーン「DarkSword」を展開、パスワードや暗号資産ウォレットを窃取
+中東や南米などの計 9 つのニュースサイトで、iOS の脆弱性（CVE-2025-2746／2747／2749）を悪用する攻撃チェーン「Coruna」「DarkSword」が配信され、iPhone のパスワード、メッセージ、暗号資産ウォレット情報を窃取する事案が確認されました。業務・個人利用を問わず、iOS／iPadOS を速やかに最新バージョンへ更新してください。
+https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html
+
+4. MongoDB Ops Manager に未認証で管理者パスワードをリセット可能な緊急脆弱性（CVE-2026-155101、CVSS 9.8）
+セルフ登録が有効な MongoDB Ops Manager（8.0.29 および 9.0.3 等）において、未認証の攻撃者が Global Owner を含む任意のローカルアカウントのパスワードをリセットできる脆弱性が公表されました。現時点で修正版バージョンが明示されていないため、管理コンソールのセルフ登録機能を直ちに無効化し、外部からのアクセスを制限してください。
+https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html
+
+5. Grafana SQL Expressions に任意のコード実行の恐れがある緊急脆弱性（CVE-2026-142621、CVSS 9.2）
+Grafana の SQL Expressions 機能（13.1.0 でデフォルト有効、それ以前は設定有効時）における競合状態により、Viewer 権限ユーザーがサーバーをクラッシュさせたり Grafana プロセス権限で任意コードを実行したりできる恐れがあります。6 つのリリース系列で修正版が公開されているため、速やかにアップデートしてください。
+https://thehackernews.com/2026/12/grafana-patches-critical-sql.html
+
+6. Linux カーネル kTLS 脆弱性（CVE-2026-23240、CVSS 9.8）の PoC 公開と 1 日 548 件のカーネル CVE 公表
+Linux カーネルの TLS 処理における root 権限昇格の脆弱性（CVE-2026-23240）について PoC が公開され、Ubuntu 24.04 LTS 等では未修正と報じられているほか、同日 Linux カーネルで計 548 件の CVE（14 年前からのローカルメモリ読み取り欠陥を含む）が一挙に公表されました。各ディストリビューションのセキュリティ更新動向を注視し、修正カーネルが提供され次第速やかに適用してください。
+https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html
+
+7. IBM Verify Identity Access（CVSS 9.0〜9.8）および Milvus（CVE-2026-158813、CVSS 9.8）に緊急脆弱性
+IBM Security Verify Access 10.0／IBM Verify Identity Access 11.0 で CVSS 9.0〜9.8 の 4 件の脆弱性（CVE-2026-125351 等）が公表されたほか、ベクトルデータベース Milvus でも未認証で設定変更可能な脆弱性（CVE-2026-158813）が報告され、あわせて PyMilvus の公式配布経路が悪用される事案も発生しています。該当製品を利用している場合は修正版への更新と依存パッケージの安全確認を行ってください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-125351
+
+■ 🟠 重要（High）
+
+8. Ivanti 侵害を起点とした攻撃者「Storm-3429」が Microsoft Entra テナントへ侵入しメールボックスを探索
+Microsoft は、Ivanti 連携の正規アプリシークレットを悪用して顧客の Microsoft Entra テナントへサインインし、Microsoft Graph 経由でメールボックスを検索する攻撃グループ「Storm-3429」の活動を公表しており、関連アプリ認証情報の点検・ローテーションを推奨しています。
+https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+
+9. Node.js 同梱 V8 の JSON.parse() における深刻なメモリ破損脆弱性（CVE-2026-143945）および DNSSEC 検証の欠陥（CVE-2026-11721 等）
+Node.js で未認証のままクラッシュや特定条件下でのコード実行につながり得る JSON.parse() 脆弱性について Microsoft が防御策を公開したほか、BIND・Knot Resolver・PowerDNS Recursor の DNSSEC 検証欠陥により偽造応答が正当と誤認される問題も報じられており、ランタイムおよび DNS リゾルバの更新が必要です。
+https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/
+
+10. Apache APISIX Ingress Controller の高深刻度脆弱性（CVE-2026-156462／156463、CVSS 8.5）、EC-CUBE・Drupal の悪用注意喚起、および日立・NVIDIA 製品の脆弱性
+Apache APISIX Ingress Controller で未認証 Webhook アクセスおよび Secret 漏えいの脆弱性が公表されたほか、EC-CUBE（4系設定不備の実攻撃・3系認証回避 CVE-2026-154041）や Drupal（CVE-2026-154269 の悪用拡大）、Hitachi Replication Manager、NVIDIA Dynamo でも深刻な脆弱性が報告されています。
+https://seclists.org/oss-sec/2026/q4/1293
+
+■ ⚪ 参考情報
+
+11. macOS APFS の Unicode 正規化衝突（CERT/CC VU#604762）、Windows SMB 3.1.1 署名 Nonce 再利用（CVE-2026-126983）、およびサプライチェーン・認証情報悪用事案
+macOS の APFS と複数アプリ間のパス解決差異による除外回避（VU#604762）や Windows を含む SMB 3.1.1 の Nonce 再利用（ADV260003）が公表されたほか、DigiCert・Barnes & Noble サイトでのサードパーティスクリプト改ざん、PyPI パッケージ pyxcp の侵害、Steam セッションを狙う不正 Chrome 拡張 6 件、Redis・ScyllaDB での流出認証情報悪用が相次いでいます。
+https://kb.cert.org/vuls/id/604762
+
+12. 国内外での大規模不正アクセス・情報漏えい公表が相次ぐ（ケンタッキー最大 1,745 万人、お名前.com 再侵入、サントリー 13 万人超ほか）
+国内では日本ケンタッキー・フライド・チキン（最大 1,745 万人）、お名前.com サーバー再侵入・一部停止、サントリー HD（13 万人超の恐れ）、じゃんぱら（78 万件）、東京ガス（約 4.5 万件）、ミリシタ（最大約 50 万アカウント）、損保ジャパン委託先（最大 2,757 万件）、カシオ（135 万人）、総務省 e-Micro での侵害が相次いだほか、海外でも Deloitte（約 39 万人）、IKEA、英 HMRC（850 万件）、ポルトガル国営銀行 CGD、韓国水力原子力（KHNP）の被害が報告されています。
+https://news.web.nhk/newsweb/na/nd-20261223de96521
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
