@@ -1,0 +1,66 @@
+【日次セキュリティ情報】2026/12/25（金）｜緊急 8件・重要 3件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/24 09:10 〜 2026/12/25 09:05（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Debian 上流「anacron」に root 権限で任意コード実行可能なバックドア混入が発覚（2.3-46〜2.3-53）
+Debian パッケージのセキュリティ監査により、2025 年 12 月以降の上流 anacron（2.3-46〜2.3-53）に特定の SHA-256 ハッシュに一致する 4KB ペイロードを root 権限で実行できるバックドアが仕込まれていたことが判明しました。該当バージョンを利用している Linux／Debian 環境は直ちに確認し、安全なバージョンへの更新またはダウングレードを実施してください。
+https://seclists.org/oss-sec/2026/q4/1312
+
+2. PaperCut NG／MF のインターネット公開サーバを狙う AI 支援のゼロデイ攻撃を確認
+PaperCut は、インターネットに公開されている NG／MF プリントサーバに対し、AI ツールで生成された複雑な多段階攻撃チェーンによる標的型悪用が発生していると警告しました。メーカーは修正パッチを準備中・提供しているため、該当サーバの外部公開を直ちに制限し、公式ガイダンスに従ってアップデートを適用してください。
+https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/
+
+3. ServiceNow AI プラットフォームのサンドボックス回避脆弱性（CVE-2026-138442）が修正前に悪用
+ServiceNow が修正した AI プラットフォームの重大な脆弱性 CVE-2026-138442 は、スクリプトのサンドボックス制限を回避し未認証で任意コードを実行可能とするもので、パッチ公開前に実攻撃での悪用が確認されています。利用組織はパッチ適用状況を速やかに確認し、インスタンスの不審な実行履歴を点検してください。
+https://www.ithome.com.tw/news/181640
+
+4. Argo CD に CVSS 9.9 の緊急脆弱性 2 件（CVE-2026-159562、CVE-2026-159564）
+Kubernetes GitOps ツール Argo CD において、repo-server のシンボリックリンク検証不備（CVE-2026-159562）および Kustomize helmCharts の引数インジェクション（CVE-2026-159564）によりコマンド実行等につながる緊急脆弱性が公表されました。Argo CD を運用している環境は 3.4.19／3.5.13／3.6.7 以降へ速やかにアップグレードしてください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-159562
+
+5. Adobe Experience Manager および AEM Forms に CVSS 9.9 の緊急脆弱性（CVE-2026-121278 等）
+Adobe は APSB26-199 を含む 4 製品のセキュリティ更新を公開し、AEM のパストラバーサルによる任意コード実行（CVE-2026-121278、CVSS 9.9）や AEM Forms のコードインジェクション・デシリアライズ脆弱性（CVE-2026-119015／119016、CVSS 9.9）など多数を修正しました。該当製品を利用中の場合は優先的に最新パッチを適用してください。
+https://www.security-next.com/194660
+
+6. IBM 認証基盤（Verify Identity Access 等）に計 323 件の脆弱性、うち 64 件が Critical（最大 CVSS 9.8）
+IBM は「IBM Verify Identity Access」および「IBM Security Verify Access」に関する計 323 件の脆弱性を公表し、未認証でリモートコマンド実行が可能な CVE-2026-125351（CVSS 9.8）や認証回避の CVE-2026-17205（CVSS 9.8）を含む 64 件が Critical 相当と評価されています。認証基盤として運用している組織は計画的かつ速やかに修正版へ移行してください。
+https://www.security-next.com/194667
+
+7. AI ゲートウェイ「LiteLLM」に CVSS 9.9 の緊急脆弱性、低権限キーから管理者権限奪取の恐れ
+BerriAI が公開した LiteLLM の重大な脆弱性では、単一モデルのみへアクセス可能なキーを持つ攻撃者であっても API キーを窃取し管理者権限を奪取でき、モデル応答の改ざんによる AI エージェント操作につながる恐れがあります。LiteLLM を導入している環境は直ちに修正版へ更新し、必要に応じて API キーをローテーションしてください。
+https://www.ithome.com.tw/news/181617
+
+8. Dell PowerProtect Data Manager（CVE-2026-151372）および Dell System Update（CVE-2026-128955）に CVSS 9.8 の脆弱性
+Dell Technologies は PowerProtect Data Manager（DSA-2026-545、全 60 件・認証不要アクセスにつながる CVE-2026-151372 等）および Dell System Update（2.3.0.2 未満、スタックバッファオーバーフロー CVE-2026-128955 等）の緊急脆弱性を公表しました。バックアップ基盤や管理ツールへの不正アクセスを防ぐため、速やかに修正版へ更新してください。
+https://rocket-boys.co.jp/security-measures-lab/dell-powerprotect-data-manager-cve-2026-151372/
+
+■ 🟠 重要（High）
+
+9. DNSSEC キャッシュポイズニングの標準設計上の欠陥が判明、主要 DNS リゾルバが修正版を公開
+Unit 42 らの研究により、クロスドメインのワイルドカードレコードを用いて偽造 DNS 応答を検証済みと誤認させ得る設計上の欠陥が報告され、BIND・Knot Resolver・PowerDNS Recursor 等の修正版が公開されています。
+https://www.ithome.com.tw/news/181646
+
+10. 税務・社会保障ポータルを含む 300 超の決済ページでカード情報窃取ローダーを確認
+Guardio Labs は 8 カ国 300 以上の決済ページ（税金・公共料金・社会保障ポータルや 220 超の EC サイト等）にカード情報窃取スクリプトが仕掛けられた大規模キャンペーンを報告しました。
+https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html
+
+11. AI 開発エージェント・モデル基盤を狙う攻撃が拡大（skills.sh 約 1 万件の不審スキル、Hugging Face 40 超の悪性リポジトリ）
+JFrog は、skills.sh でランキングを操作し開発者のブラウザ認証情報や暗号資産ウォレットを窃取する不審な AI スキル群と、AI モデル基盤を標的とする 40 超の悪性 Hugging Face リポジトリを確認しました。
+https://www.ithome.com.tw/news/181638
+
+■ ⚪ 参考情報
+
+12. 国内外で大規模侵害・情報漏えいが相次ぐ（国内大手通販・チケット・競輪・GMO サービス終了、シンガポール医療 110 万人、Cloudflare AI 攻撃相談 3,000% 増）
+国内では電子チケット 1,039 万件、アイリスオーヤマ 875 万人、ドスパラ 727 万人、全国競輪の全レース中止、GMO 被侵害サービスの終了・データ返却不可など大規模事案が相次ぎ、海外でもシンガポール NHG Health（110 万人）や Cloudflare による 12 月の AI 攻撃インシデント対応依頼 3,000% 増が報告されています。
+https://news.web.nhk/newsweb/na/nd-20261224de96882
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
