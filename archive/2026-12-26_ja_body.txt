@@ -1,0 +1,64 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/25 09:05 〜 2026/12/26 09:05（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Dokploy に OS コマンドインジェクション・パストラバーサル脆弱性（CVE-2026-159640、CVSS 9.9）
+Dokploy 0.28.0 以上 0.31.0 未満において、パッチ適用コマンド生成時の入力検証不備により認証済みユーザーが任意の OS コマンドを実行できる恐れがあります。利用中の環境では速やかに 0.31.0 以降へアップデートしてください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-159640
+
+2. Adminer の認証前 RCE 脆弱性（6.3.4 で修正、CVSS 9.8 相当）— 公式 Docker イメージは未更新のまま脆弱版を配布
+ログイン画面の PostgreSQL PDO 接続処理に NUL バイト検証不備があり、pdo_pgsql が有効な環境で未認証のまま任意コード実行が可能となる PoC が公開されています。手動で 6.3.4 以降へ更新するとともに、管理画面のインターネット公開を遮断してください。
+https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html
+
+3. Dell System Update に認証不要の任意コード実行など 9 件の脆弱性（CVE-2026-128955：CVSS 9.8、CVE-2026-128953：CVSS 9.0）
+Windows および Linux 向けの更新管理ツール「Dell System Update」に、スタックベースバッファオーバーフローやパストラバーサルなどの深刻な脆弱性が確認されました。対象ツールを導入している端末では 2.3.0.2 以降へ速やかに更新してください。
+https://www.security-next.com/194709
+
+4. Anacron バックドア（CVE-2026-159651）の続報：Ubuntu が USN-9926-1 を公開、Ubuntu 26.10・Kali Linux にも影響
+昨日報じられた Anacron の root 権限バックドアについて CVE-2026-159651 が採番され、Debian 13 安定版や Ubuntu 26.04 LTS 以前は対象外である一方、Ubuntu 26.10 および Kali Linux が影響を受けることが確認されました。該当環境では直ちに修正パッケージを適用してください。
+https://ubuntu.com/security/notices/USN-9926-1
+
+5. 北朝鮮系 Lazarus グループが日本国内端末を標的に刷新版「BLINDINGCAN」を展開、Chrome／Edge のパスワードを復号
+採用案内を装うフィッシング等を通じて配布される新型 BLINDINGCAN が日本国内の端末で確認され、暗号通信の刷新に加えて Chrome や Edge に保存された認証情報を抽出するツールも併用されています。不審な求人連絡や添付ファイルの開封を徹底防止し、エンドポイント検知とブラウザ認証情報管理を見直してください。
+https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html
+
+6. ccsds CFDP モジュールのパストラバーサル（CVE-2026-159629、CVSS 9.1）および NEC UNIVERGE SV9100 UC Suite の認証不備（CVE-2026-113346）
+ccsds CFDP モジュール 0.4.0〜1.0.8 のパス検証不備と、NEC プラットフォームズ製 UNIVERGE SV9100 UC Suite V7.7.3 等の認証処理欠落がそれぞれ Critical として公開されています。該当製品・ライブラリを利用している場合は、メーカー案内を確認のうえ速やかに修正版を適用してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-159629
+
+■ 🟠 重要（High）
+
+7. Eclipse Adoptium の署名鍵が GitHub ログ経由で流出、Temurin 17 の Linux 版ダウンロード先が一時改ざん
+公開ログへ流出した鍵を用いて Temurin 17 マーケットプレイスのダウンロード先が約 4 分間外部ホストへ書き換えられた件で、Adoptium は鍵のローテーションと API 一時停止を実施しており、CI/CD でのハッシュ検証徹底が求められます。
+https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html
+
+8. wolfSSL 5.9.4 以前にクライアント証明書認証バイパス 3 件（CVE 未採番のまま修正）
+nginx などの mTLS 構成で拒否済みクライアント証明書により後続接続が通過する認証バイパス等が 5.9.4／5.9.6 で修正されていますが、CVE が割り当てられていないためバージョン直接確認が必要です。
+https://seclists.org/oss-sec/2026/q4/1329
+
+9. iOS の証明書検証不備（CVE-2026-114015）により、近接攻撃者が AirDrop で操作不要の PDF 表示を強制可能
+AirDrop を「連絡先のみ」に設定していても近接攻撃者が確認ダイアログをバイパスしてファイルを開かせられる欠陥が報告されており、iOS 27.3.1 への更新が推奨されます。
+https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html
+
+10. 大学の OPNsense ファイアウォールを悪用し 35 万超の WordPress サイトをスキャンする攻撃を確認
+侵害された大学のファイアウォールを踏み台に、Contact Form 7 関連プラグインや Forminator・File Manager のアップロード脆弱性を狙う広域スキャンが観測されており、対象プラグインの即時更新が必要です。
+https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html
+
+■ ⚪ 参考情報
+
+11. マイナポータル電子申請システム等への不正アクセスで約 30 万人分の個人情報漏えいの可能性、国土交通省・財務省でも不正アクセス公表
+デジタル庁はマイナンバー約 9,000 人分・口座番号約 1.1 万人分を含む漏えいの恐れを公表し関連機能を 2027 年 1 月まで停止中であるほか、国土交通省のメールシステムや財務省の財務局ネットワークでも不正アクセスが報告されました。
+https://scan.netsecurity.ne.jp/article/2026/12/25/57172.html
+
+12. 国内企業で年末の個人情報・クレカ流出公表が相次ぐ（イケア 288 万人、フジッコ 240 万件、チューリッヒ生命 150 万件、セカンドストリートでクレカ 5.4 万件）
+セカンドストリートではログへの 6 カ月間のカード情報記録が原因で全桁とセキュリティコードが流出したほか、東京ガスグループ（約 65 万件）や住友生命（ポイント不正交換約 9,000 人分）、佐川急便経由の委託先被害など大規模発表が相次いでいます。
+https://www.itmedia.co.jp/news/article/2612/25/2000004406/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
