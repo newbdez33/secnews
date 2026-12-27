@@ -1,0 +1,70 @@
+【日次セキュリティ情報】2026/12/27（日）｜緊急 5件・重要 5件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/26 09:05 〜 2026/12/27 09:05（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Coinbase の続報：クリスマスに脆弱性が悪用され、約 8,600 万ドル相当の暗号資産が流出
+40 個のウォレットから数時間で 8,000 万 USDC 超と 115.5 cbBTC が引き出され、Coinbase はプラットフォームの不具合により自社資金が盗まれたこと、顧客資金への影響はなく修正済みであることを認めました。暗号資産・決済システムを運用する組織は入金・出金判定ロジックの監査を推奨します。
+https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/
+
+2. RSA Authentication Manager に認証前リモートコード実行の脆弱性（CVE-2026-103052、CVSS 9.8）
+8.9 P4 より前のバージョンで、未認証の攻撃者がリモートから任意のコードを実行できる恐れがあります。多要素認証基盤として利用している場合は速やかに 8.9 P4 以降へ更新してください。
+https://github.com/advisories/GHSA-x4p2-9x73-xfp5
+
+3. authentik のプロキシ outpost に認証バイパスの脆弱性（CVE-2026-160086、CVSS 9.1）
+nginx の forward-auth 連携において、細工したパスでセッション確認を回避し保護対象アプリへアクセスされる恐れがあります。2026.5.9 または 2026.8.7 以降へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-160086
+
+4. PruvaSoft Apinizer API Gateway に認証バイパスの脆弱性 3 件（CVE-2026-160191 ほか、CVSS 9.1〜9.8）
+ハードコードされた暗号鍵、署名検証の不備、重要機能の認証欠如が報告されており、2027.01.02 より前のバージョンが対象です。インターネットに公開している場合は優先して更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-160191
+
+5. npm パッケージ libreoffice-convert のコマンドインジェクション（CVE-2026-160131、CVSS 9.8）ほか CVSS 9 以上の脆弱性
+同時期に Haivision Streamhub の認証バイパス／RCE（CVE-2026-150062・150061）、Docusnap Server の逆シリアル化（CVE-2026-108172）、Volumio の未認証コマンドインジェクション（CVE-2026-160415）なども公開されています。該当製品・ライブラリを利用している場合は修正版へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-160131
+
+■ 🟠 重要（High）
+
+6. Apache MINA SSHD に 6 件の脆弱性（gssapi-with-mic 認証不備 CVE-2026-113878 ほか、最大 CVSS 8.1）
+2.21.0 および 3.0.0-M8 より前が対象で、認証前のメモリ枯渇（CVE-2026-133125）なども含まれるため、SSH/SFTP 機能を組み込んだ Java アプリは依存ライブラリを更新してください。
+https://seclists.org/oss-sec/2026/q4/1343
+
+7. Go の pgx、.NET の MySqlConnector、npm の eventsource に証明書検証不備（CVE-2026-160082 ほか、CVSS 7.4）
+pgx 5.14.0 より前では TLS ホスト名検証に不備があり、中間者攻撃でデータベース通信を傍受される恐れがあるため、各ライブラリを修正版へ更新してください。
+https://github.com/advisories/GHSA-w38q-8xg6-2cmq
+
+8. AI 攻撃ツール「ARTEX」により米 Orlando Health が IT システムを停止、紙運用に移行
+12 月 20 日から一部システムを意図的に停止しており、復旧には数日から数週間かかる見込みです。
+https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/
+
+9. 北朝鮮系 Kimsuky とみられる攻撃が国会関係者やジャーナリストを標的に継続
+関係者を装ったメールで文書に見せかけた LNK ファイルを開かせる手口が確認されており、不審な添付ファイルへの注意が必要です。
+https://piyolog.hatenadiary.jp/entry/2026/12/27/010343
+
+10. 旅行会社向け予約システム提供の USAEL に不正アクセス、個人情報約 235 万件が漏えいの恐れ
+旅行を予約した利用者等の情報が対象とされ、関係する旅行会社の利用者はなりすまし連絡やフィッシングに注意してください。
+https://news.web.nhk/newsweb/na/nd-20261226de98257
+
+■ ⚪ 参考情報
+
+11. ベネッセの会員サイトに不正アクセス、個人向け・学校向けのデジタルサービスを全面停止
+EDUCOM の校務支援サービスの一部も停止しており、教育機関は提供元からの続報を確認してください。
+https://piyolog.hatenadiary.jp/entry/2026/12/27/011149
+
+12. 伊決済大手 Nexi に不正アクセス、約 4.2 万件の取引のカード情報（一部 CVV 含む）が流出
+同時期に豪小売 Supré の決済ページでも WebRTC を用いたスキマーにより 3.2 万人超のカード情報が窃取された恐れが公表されています。
+https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html
+
+13. 国内の情報漏えい続報（ワールドフィット約 37.2 万件、福岡歯科大学・福岡看護大学、大樹生命、Aoba-BBT など）
+福岡歯科大学・福岡看護大学では IIS の脆弱性公表当日に教務システムが不正アクセスを受けており、公開サーバーのパッチ適用の迅速化が重要です。
+https://rocket-boys.co.jp/security-measures-lab/world-fit-beyond-b-monster-cyberattack-data-breach-risk-20261225/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
