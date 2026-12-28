@@ -1,0 +1,66 @@
+【日次セキュリティ情報】2026/12/28（月）｜緊急 6件・重要 4件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/27 09:05 ～ 2026/12/28 09:15（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. PaperCut NG/MF へのAI活用型攻撃、修正版は12月29日 8:00（JST）公開予定
+実環境での攻撃が確認されています。修正版（26.0.8／25.0.15）の公開までは外部公開サーバーへのアクセスを遮断し、侵害の兆候を確認したうえで、公開後速やかに適用してください。
+https://rocket-boys.co.jp/security-measures-lab/papercut-ng-mf-ai-assisted-attacks-security-update-20261229/
+
+2. Linuxカーネル kTLS の権限昇格脆弱性「Dirty Wrap」（CVE-2026-145930）PoC公開
+root権限昇格やコンテナ脱出の恐れがあり、共有ホスティング環境で攻撃コードも発見されています。Ubuntu、RHEL等の修正カーネルへ更新し、再起動してください。
+https://rocket-boys.co.jp/security-measures-lab/linux-dirty-wrap-cve-2026-145930-poc-root-privilege-escalation-20261227/
+
+3. Easypanel に CVSS 9.9 の脆弱性5件（CVE-2026-160307 ほか）
+2.32.0以前が対象で、コンテナシェルやアップロードAPI等が影響を受けます。管理画面のインターネット公開を制限し、修正版を適用してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-160325
+
+4. HestiaCP の脆弱性（CVE-2026-160185、CVSS 9.9）
+1.10.5以前が対象です。サーバー全体を管理するパネルのため、アクセス制限とアップデートを優先してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-160185
+
+5. Linksys E5600、D-Link DCS-6501LH、Tektronix DPOシリーズに CVSS 10.0 の脆弱性
+CVE-2026-160180、CVE-2026-160176、CVE-2026-160317 が公開されました。該当機器は外部から隔離し、ファームウェア更新を確認してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-160180
+
+6. AI開発ツール agent-orchestrator（CVE-2026-160196、CVSS 9.6）と opencode-plugin（CVE-2026-160567、CVSS 9.1）
+前者は0.14.5以前、後者はhostモードの認証欠如で1.15.0で修正済みです。開発端末で利用している場合は更新し、ポートを公開しないでください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-160196
+
+■ 🟠 重要（High）
+
+7. PHP向けSAMLライブラリ xmlseclibs の署名検証不備（CVE-2026-160417、CVSS 7.4）
+署名の偽造を受け入れる恐れがあるため、3.2.1／5.0.3以降へ更新してください。
+https://github.com/advisories/GHSA-rrpp-pr8w-wx5c
+
+8. Wireshark 5.0.1 公開、脆弱性17件を修正
+細工されたパケットやキャプチャファイルの解析で影響を受けるため、更新を推奨します。
+https://isc.sans.edu/diary/rss/33656
+
+9. Microsoft IIS の脆弱性「NemesIIS」（CVE-2026-142748）悪用とみられる被害が継続、コロナでメールアドレス約8.4万件漏洩の恐れ
+IISを外部公開している場合は、修正プログラムの適用と侵害痕跡の確認を行ってください。
+https://rocket-boys.co.jp/security-measures-lab/corona-nemesiis-cve-2026-142748-email-address-data-breach-84038-20261223/
+
+10. クラウド連携用認証情報の窃取による情報流出（双日テックイノベーション）ほか国内クラウドサービスの不正アクセス
+SaaS連携用の認証情報の棚卸しとローテーションを推奨します。伊藤忠テクノソリューションズ「StageCrew」、お名前.com デスクトップクラウド（データ返却不可で終了）でも不正アクセスが公表されています。
+https://rocket-boys.co.jp/security-measures-lab/sojitz-tech-innovation-cloud-integration-credential-data-breach/
+
+■ ⚪ 参考情報
+
+11. 英Vodafone、カナダRogersで顧客情報の漏洩を公表
+通信事業者を装ったフィッシングにご注意ください。
+https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/
+
+12. NHK学園のレポート管理システムに不正アクセス、ベネッセの全デジタルサービス停止も継続
+教育分野で年末の被害公表が続いています。
+https://news.web.nhk/newsweb/na/nd-20261227de98586
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
