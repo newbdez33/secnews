@@ -1,0 +1,58 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/28 09:15 ～ 2026/12/29 09:20（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. HaloPSA の認証不要RCEゼロデイ（CVE-2026-160777、CVSS 9.8）、PoC公開・攻撃確認でHaloがホスト型PSA全体を停止
+2.250.115より前のバージョンが対象です。セルフホスト環境はインターネットから切り離したうえで、修正版へ更新してください。
+https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html
+
+2. CISA KEVに3件追加：SonicWall SMA1000 認証回避（CVE-2026-152654）、Rocket Terminal Emulator（CVE-2026-155261）、Movable Type（CVE-2026-139968）
+いずれも実環境での悪用が確認されています。SMA1000やMovable Typeを利用している場合は、ベンダーの修正を速やかに適用してください。
+https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog
+
+3. 古いiOSを狙う「閲覧しただけで感染」する攻撃、Metaが警告
+iOSの脆弱性を悪用したマルウェアが改ざんサイト経由で配布されています。Appleは12月21日に悪用済みゼロデイを修正済みのため、iPhone／iPadを最新のOSへ更新してください。
+https://www.ithome.com.tw/news/181726
+
+4. Apache ActiveMQ Classic の重大な脆弱性（CVE-2026-149118）、WebSocket有効時に認証なしでRCE
+5.14.0～5.19.12、6.0.0～6.4.0が対象で、認証やアクセス制御では防げません。修正版へ更新するか、WS／WSSコネクタを無効化してください。
+https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html
+
+5. Cacti の重大な脆弱性、nginx＋PHP-FPM構成でログインなしに管理者アカウント作成
+nginxがファイルの存在確認をせずにPHP-FPMへ渡す構成が対象です。Cactiを更新し、nginx設定と管理者アカウントを確認してください。
+https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html
+
+6. SSHプロキシ sshpiper の認証回避（CVE-2026-160651、CVSS 10.0）、SOGo のSQLインジェクション（CVE-2026-160954、CVSS 9.8）
+sshpiperは1.6.4、SOGoは5.12.13で修正されています。該当製品を利用している場合は速やかに更新してください。
+https://github.com/advisories/GHSA-6mh2-7xhm-63ch
+
+■ 🟠 重要（High）
+
+7. Vim の脆弱性（CVE-2026-160591、CVSS 8.5）、細工したファイルを開くとOSコマンド実行の恐れ。Unix系の端末版Vimはパッチ9.2.1608以降へ更新してください。
+https://www.security-next.com/194785
+
+8. PyPIライブラリ adalflow の9バージョン（1.1.5～1.1.13）にアンインストール後も残る情報窃取バックドア。導入した環境では認証情報をローテーションしてください。
+https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html
+
+9. MongoDB Ops Manager に重大な脆弱性2件（パスワードリセット処理の不備で管理者権限を奪取される恐れ）を含む14件を修正。セルフホスト環境は更新してください。
+https://www.ithome.com.tw/news/181695
+
+10. OpenSSH 10.7 公開、AI支援で発見された多数のセキュリティ修正を含みます。将来の圧縮機能の既定無効化や従来型鍵交換の段階的無効化も予告されているため、更新計画をご確認ください。
+https://www.openssh.com/releasenotes.html
+
+■ ⚪ 参考情報
+
+11. デジタル庁、政府の申請システムへの不正アクセスで約30万人分の情報漏洩の恐れ、GSSファイル共有サービスでも約6.1万件。行政機関を装ったフィッシングにご注意ください。
+https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/
+
+12. 日本専門医機構で医師20万4,664人分の情報漏洩（パスワードは暗号化されずに保存）。イケア（約288万人）、カシオ（Yotpo経由で135万件超）、イオンネットスーパー（サービス停止）でも不正アクセスが公表されています。
+https://rocket-boys.co.jp/security-measures-lab/jmsb-204664-doctors-password-storage-medical-license-leak-2026/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
