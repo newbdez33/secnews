@@ -1,0 +1,59 @@
+【日次セキュリティ情報】2026/12/30（水）｜緊急 5件・重要 5件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/29 09:20 ～ 2026/12/30 09:15（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Linux カーネルのTCP/IPスタックにリモート脆弱性「ConfusedTCP」（CVE-2026-157840）
+認証不要でリモートからカーネルのメモリ破壊を引き起こせる恐れがあり、IPv4／IPv6両対応のサーバーが対象です。研究者が公開したiptablesによる暫定緩和策を検討し、各ディストリビューションのカーネル更新を速やかに適用してください。
+https://seclists.org/oss-sec/2026/q4/1386
+
+2. ByteDance のオープンソースAIエージェント UI-TARS の脆弱性（CVE-2026-81735、CVSS 10.0）、実環境で悪用
+重要機能に認証がなく任意のコマンドを実行される恐れがあり、関連する3つのnpmパッケージは未修正です。利用している環境は停止または隔離してください。
+https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html
+
+3. PaperCut NG／MF、ゼロデイとして悪用された7件の脆弱性を修正
+攻撃者は最大4件の脆弱性を連鎖させ、インターネットに公開されたサーバーでコードを実行していました。26.0.8／25.0.15へ更新し、公開サーバーの侵害有無を確認してください。
+https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html
+
+4. VMware vCenter の重大な脆弱性（CVE-2026-123903）、公開から5日で悪用
+SSO認証を回避して管理者アカウントを作成し、SSOディレクトリ、SAML署名鍵、Kerberosマスターキーを窃取する攻撃が確認されています。修正を適用し、関連する鍵の再発行を検討してください。
+https://www.ithome.com.tw/news/181750
+
+5. Laravel Livewire の重大な脆弱性（GHSA-cj62-77f8-5j8p）、認証なしでPHPコード実行の恐れ
+CVE番号は未採番です。Livewireを利用しているLaravelアプリケーションは修正版へ更新してください。
+https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html
+
+■ 🟠 重要（High）
+
+6. Ansible Galaxy が侵害され、利用者のGitHub OAuthトークンを狙う不正コレクションが登録。GitHub連携でGalaxyを利用した場合は、連携の取り消しとリポジトリの確認を行ってください。
+https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html
+
+7. Citrix Endpoint Management（クラウド）が侵害され顧客データが流出。Citrixは全顧客に、同サービスで設定した認証情報のローテーションを求めています。
+https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html
+
+8. mailcow で既定有効のSOGoに脆弱性、認証なしでコンテナ内のファイルを読み取られる攻撃を確認。mailcowを運用している場合は公式の案内に従い更新してください。
+https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html
+
+9. Linux カーネルの「BunkerBuster」（CVE-2026-157642）、IPv6経由でホストのファイアウォールを回避しSSHへ到達される恐れ。カーネル更新を確認してください。
+https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html
+
+10. CISA KEVに3件追加：GLPI GenericObjectプラグイン（CVE-2026-52728）、GLPI（CVE-2020-15175）、CAREL boss（CVE-2026-149358）。GLPIを利用している場合は修正を適用してください。
+https://www.cve.org/CVERecord?id=CVE-2026-52728
+
+■ ⚪ 参考情報
+
+11. QEMU の仮想マシン脱出の脆弱性、ホスティング事業者netcupは修正適用のためVPSの電源オフ・オンを顧客に要請（OS内の再起動では不十分）。
+https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html
+
+12. 小学館IDなどへの不正アクセスで約228万人分の個人情報漏えいの恐れ。同日、ソフマップ（約11万件）やトレジャー・ファクトリー（決済画面改ざん、約1,900件）でも漏えいが公表されており、関連するフィッシングにご注意ください。
+https://news.web.nhk/newsweb/na/nd-20261229de99318
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
