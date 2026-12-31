@@ -1,0 +1,58 @@
+【日次セキュリティ情報】2026/12/31（木）｜緊急 4件・重要 4件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/30 09:15 ～ 2026/12/31 09:15（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. Citrix NetScaler の認証回避の脆弱性（CVE-2026-19490、CVSS 9.3）、大規模に悪用
+8月に修正済みの脆弱性ですが、12月24日に69か国・9,337台を対象とした攻撃で、94台から8秒以内に有効なセッションが窃取されました。未適用の場合は直ちに修正を適用し、不審なセッションやバックドアの有無を確認してください。
+https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html
+
+2. Ubiquiti UniFi OS の10件の脆弱性を修正（最大CVSS 9.6）
+UniFiのルーター・ゲートウェイ・ファイアウォールが対象で、ネットワーク内の低権限の攻撃者による情報取得や認証回避の恐れがあります（CVE-2026-162355／162356／162357）。UniFi OSを最新版へ更新してください。
+https://thehackernews.com/2026/12/ubiquiti-patches-critical.html
+
+3. CISA KEVに8件追加：VMware vCenter（CVE-2026-149566）、PaperCut NG／MF 4件、Trellix HX Console 3件
+いずれも実環境での悪用が確認されています。該当製品を利用している場合は速やかに修正を適用し、侵害の痕跡を確認してください。
+https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog
+
+4. 監視ツール Cacti の認証回避の脆弱性（CVSS 9.8）、特定のNginx構成で認証なしに管理者作成
+1.2.0～1.2.31が対象で、PoCは公開済み、正式な修正版は未提供です。Nginxで要求されたPHPファイルの存在確認を行う設定にするか、cgi.fix_pathinfoを0にする暫定対策を検討し、管理者アカウントを確認してください。
+https://www.ithome.com.tw/news/181790
+
+■ 🟠 重要（High）
+
+5. glibc に26年前から存在するローカル権限昇格の脆弱性「glib*hit」（CVE-2026-136270）。Debian、Ubuntu、RHEL、Amazon Linuxなど主要ディストリビューションの既定構成で一般ユーザーがrootを取得できることが実証されており、glibcの更新を適用してください。
+https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/
+
+6. Apache Software Foundation が侵害を公表。公開デモのApache Syncope（CVE-2026-149407）を経由して内部システムやバックアップに侵入され、認証情報がリセットされました。ASFはプロジェクトのソースコードやリリースへの影響はないとしています。
+https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html
+
+7. 数千台のiPhoneが情報窃取マルウェア「P7」に感染。パスワード、暗号資産ウォレット、WeChatのメッセージを窃取する恐れがあり、iOSを最新に保ち不審なアプリの導入に注意してください。
+https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html
+
+8. SOGo／SOPE のWebサーバーのパストラバーサル（CVE-2026-160795）、認証なしでファイル読み取り。前日にmailcowが攻撃を警告した問題で、SOGo／mailcowを運用している場合は更新を確認してください。
+https://seclists.org/oss-sec/2026/q4/1401
+
+■ ⚪ 参考情報
+
+9. 米NSA・CISA・NISTなど5機関が共同声明。AI研究機関の新たな数学的知見により、ECC、DSA、Diffie-Hellmanなど従来の公開鍵暗号にリスクがあるとして、耐量子暗号への移行の加速を求めています。
+https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/
+
+10. macOS向け情報窃取マルウェア「RPG Stealer」がChromeの更新を装って配布。Chromeの更新はブラウザー内蔵の機能でのみ行ってください。
+https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html
+
+11. マイナポータル関連の電子申請システムに不正アクセス、約30万人分の個人情報（個人番号・口座情報を含む）漏えいの恐れ。行政機関をかたるフィッシングにご注意ください。
+https://www.ithome.com.tw/news/181791
+
+12. マツダの認証サーバーに不正アクセス、グループ会社・販売会社・取引先従業員のID・パスワードなど最大10,831件が漏えいの恐れ。同日、TOPPANのホスティングサービスTOPICAやグロービス経営大学院（平文の初期パスワード）でも被害が公表されています。
+https://rocket-boys.co.jp/security-measures-lab/mazda-auth-server-10831-20261230/
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
