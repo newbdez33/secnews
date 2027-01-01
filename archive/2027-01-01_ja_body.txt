@@ -1,0 +1,56 @@
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2026/12/31 09:15 ～ 2027/01/01 09:20（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. OAuth2 Proxy の認証回避の脆弱性（CVE-2026-162896、CVSS 9.1）
+skip-auth パスの解釈の不一致により、認証なしで保護対象のリソースにアクセスされる恐れがあります。7.5.1 以降 7.15.5 未満が対象のため、nginx や Kubernetes Ingress と組み合わせて利用している場合は 7.15.5 以降へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-162896
+
+2. Kroki Server の認証不要なリモートコマンド実行の脆弱性（CVE-2026-162920、CVSS 9.8）
+0.37.1 未満が対象です。ドキュメントやWikiと連携して図表描画サーバーを自前で運用している場合は、更新するとともにインターネットへの公開有無を確認してください。
+https://github.com/advisories/GHSA-w886-qj3c-gpvf
+
+3. LibreChat の認証回避の脆弱性（CVE-2026-162891、CVSS 9.1）
+Discord や OpenID でのログイン時に未検証のメールアドレスを送ることで、他のユーザーとしてサインインされる恐れがあります。自前で運用している場合は 0.9.0 以降へ更新してください。
+https://nvd.nist.gov/vuln/detail/CVE-2026-162891
+
+4. ZeroTier、ゼロデイ脆弱性の悪用が疑われる不正アクセスを公表
+12月18日～22日に Legacy Central の脆弱性を突かれ、社内システムやデータベースに不正アクセスされました。ホスト型コントローラーの鍵にアクセスされた可能性があり、同社はネットワークの再作成を推奨しています。利用している場合は、ネットワークの再作成と参加端末の確認を行ってください。
+https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html
+
+■ 🟠 重要（High）
+
+5. GitHub、Actions のワークフローが侵害される恐れのある制御プレーンの問題を緊急修正。利用者側の対応は不要とされていますが、12月30日の Actions 障害はこの修正に伴うもので、当日の CI/CD の実行結果に異常がないか確認をお勧めします。
+https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html
+
+6. Qt 5.9～6.12.1 で IPv6 アドレスへ接続する際に TLS 証明書の検証が回避される問題。正式な修正版は未提供で、通信経路上の攻撃者がサーバーになりすます恐れがあります。
+https://seclists.org/oss-sec/2026/q4/1425
+
+7. 統合運用管理ソフト Hinemos の認証不備（CVE-2026-142765）。ジョブの実行結果の偽装や管理対象サーバーの認証情報の取得の恐れがあり、修正版の適用を検討してください。
+https://rocket-boys.co.jp/security-measures-lab/hinemos-manager-cve-2026-142765-20261222/
+
+8. グループウェア GroupSession に2件の脆弱性。ログインした利用者による任意のコマンド実行やデータベース改ざんの恐れがあり、無料版と ZION は 5.7.5 以降へ更新してください。
+https://rocket-boys.co.jp/security-measures-lab/groupsession-cve-2026-148246-137157-20261217/
+
+9. ランサムウェアグループ Hyflock、三星グループから窃取したと主張するデータの一部を公開したと表明。真偽は未確認ですが、関連する標的型メールに注意してください。
+https://www.ithome.com.tw/news/181826
+
+■ ⚪ 参考情報
+
+10. 米NISTが P-256 と Ed25519（384ビット未満の楕円曲線全般）を非推奨とし、2027年12月31日以降は新規の署名・鍵確立での利用を不可とする方針を公表。SSH鍵や TLS 証明書などの棚卸しと移行計画の検討をお勧めします。
+https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html
+
+11. Zoho、従業員2名のアカウントがソーシャルエンジニアリングで侵害され、請求書や契約更新情報を含む顧客情報がコピーされたと公表。Zoho を装ったフィッシングや偽請求書に注意してください。
+https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html
+
+12. 年末年始のサイバー攻撃リスクに備え、みずほ銀行などがインターネットバンキングを一時停止。欧州でも少なくとも18行がオンラインサービスを制限しています。
+https://www.ithome.com.tw/news/181853
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
