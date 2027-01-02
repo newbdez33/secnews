@@ -1,0 +1,63 @@
+【日次セキュリティ情報】2027/01/02（土）｜緊急 6件・重要 5件
+
+各位
+
+本日のセキュリティ情報をお送りします。
+対象期間：2027/01/01 09:20 ～ 2027/01/02 09:20（JST）
+凡例：🔴 緊急（Critical）／🟠 重要（High）／⚪ 参考情報
+
+■ 🔴 緊急（Critical）
+
+1. iOS を狙う攻撃キット「d0wnp0ur」、WebKit の脆弱性（CVE-2026-132519）を実際に悪用
+改ざんされたWebサイトを閲覧した iPhone からセッション Cookie を盗み、アカウントを乗っ取る攻撃が確認されています。Apple は12月14日の iOS 27.3 で修正済みのため、社用・私用端末を含め速やかに更新してください。
+https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/
+
+2. 脆弱性スキャナー Nuclei のテンプレート v10.5.6 に認証情報窃取コードが混入
+ProjectDiscovery の社内レッドチーム用AIエージェントが公開リポジトリへ不正なコードを反映したものです。v10.5.6 を使わず、nuclei-action はコミット単位で固定してください。CI などで同版を実行した場合は、関連する認証情報の変更をお勧めします。
+https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html
+
+3. W3C への侵入に悪用された Nu HTML Checker の脆弱性（CVE-2026-161211）、米CISAがKEVに追加
+Webサービスとして稼働させている場合、認証なしでサーバー上のファイルを読み取られ、構成によっては任意のコマンドを実行される恐れがあります。Maven・npm とも 26.12.22 以降へ更新し、公開していたサーバーでは認証情報も更新してください。
+https://rocket-boys.co.jp/security-measures-lab/nu-html-checker-w3c-cve-2026-161211-kev-20261229/
+
+4. Foxit Admin Console のテナント間認可の脆弱性が悪用され、顧客の連携設定や認証情報にアクセス
+緊急修正では既存の認証情報は無効化されません。Foxit の SSO やディレクトリ同期を Microsoft Entra で利用している場合は、該当アプリのクライアントシークレットを失効させ、ディレクトリ同期を停止し、サインインログを保全してください。
+https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+
+5. ビデオ会議基盤 Pexip Infinity の入力検証不備の脆弱性（CVE-2026-156884、CVSS 9.8）
+41.3 未満および 42.0・42.1 が対象です。自社で運用している場合は修正版へ更新してください。
+https://github.com/advisories/GHSA-qpfm-c3fq-pj9r
+
+6. Dolibarr ERP/CRM の認証回避の脆弱性（CVE-2026-163740、CVSS 9.8）
+LDAP 認証で空のパスワードによりログインできる問題で、管理者のログイン名を知る攻撃者に悪用される恐れがあります。8.0.0～24.0.4 が対象のため更新してください。NocoBase にも権限外のデータへアクセスされる脆弱性（CVE-2026-163905、CVSS 9.8）があり、2.2.59 以降への更新が必要です。
+https://nvd.nist.gov/vuln/detail/CVE-2026-163740
+
+■ 🟠 重要（High）
+
+7. MSP向け業務管理ソフト HaloPSA の脆弱性「Halo2Shell」（CVE-2026-160777）の悪用を米CISAが確認し、連邦機関に1月3日までの修正を指示。修正前に外部公開していた環境は侵害の痕跡を調査してください。
+https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html
+
+8. Zapier、従業員アカウント経由で社内分析ツールに不正アクセスされ、2026年3月～7月に顧客情報と Zap の設定が参照されたと公表。APIキーやアクセストークンが漏えいした可能性があり、Zap で利用している外部サービスの認証情報の変更をお勧めします。
+https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html
+
+9. Basecamp 開発元の 37signals、公開コードに誤って含めた内部キーが悪用され、Basecamp や HEY など約7.6万アカウントの情報が参照されたと公表。請求を装ったフィッシングに注意してください。
+https://www.ithome.com.tw/news/181863
+
+10. ChatGPT デスクトップ版（macOS/Linux）が、プライバシー設定に関わらずローカルの Git リポジトリのコードやファイルを送信していたことが判明し、OpenAI も問題を認めました。未コミットの変更や APIキーなどの機密情報が含まれる恐れがあり、業務端末での利用状況を確認してください。
+https://www.ithome.com.tw/news/181859
+
+11. きもとの請求書発行サービス「KIMOTO WEB明細サービス」に不正ログインがあり、最大1,836社の情報が漏えいした恐れ。同社からの請求書や振込先変更の連絡に不審な点があれば、担当者に確認してください。
+https://rocket-boys.co.jp/security-measures-lab/kimoto-web-invoice-1836-20261230/
+
+■ ⚪ 参考情報
+
+12. 国内では WealthPark への不正アクセス、ベネッセ「進研ゼミ」会員サイトでのパスワード不正変更、宇治商工会議所やJA佐久浅間関連の個人情報漏えいの恐れなどの公表が続いています。関連を装ったメールや電話に注意してください。
+https://rocket-boys.co.jp/security-measures-lab/wealthpark-data-breach-20261228/
+
+13. CPython の asyncio で TLS への切り替え前に受信した平文データが TLS で保護されたデータとして読み出される脆弱性（CVE-2026-159501、深刻度 中）。asyncio の StartTLS クライアントを利用している場合は修正版の適用を検討してください。
+https://seclists.org/oss-sec/2027/q1/0
+
+各プロジェクトの状況に応じて、対応要否をご判断ください。
+本メールは自動収集した情報をもとに作成しています。
+
+Web版（過去の配信も閲覧可）：https://newbdez33.github.io/secnews/
